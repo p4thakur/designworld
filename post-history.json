@@ -2278,6 +2278,24 @@
       "key_numbers": "398M rps peak; ~100 streams/RTT; Go default 250 streams, queue cutoff 4x; nghttp2 1000 burst, 33/s; Google heuristic >100 requests, >50% cancelled",
       "lesson": "A limit on concurrency is not a limit on work; a unilateral cancel separates the two",
       "filename": "2026-11-28-http2-rapid-reset-concurrent-stream-limit.md"
+    },
+    {
+      "date": "2026-11-29",
+      "company": "Elasticsearch (terms aggregation)",
+      "topic": "terms agg is distributed top-K: each shard sends local top shard_size = size*1.5+10 (25 for default size 10); coordinator sums only what arrived, so a term just under the cutoff on every shard is under-counted or dropped. sum_other_doc_count > 0 means buckets discarded; doc_count_error_upper_bound = sum over shards of smallest returned count (0 if shard sent < shard_size, 0 for key order, -1 for _count asc / sub-agg order). Raising shard_size is 'much cheaper' than size. Exact: key order, composite agg, include partitions, single shard.",
+      "category": "search",
+      "post_type": "contrarian",
+      "opening_style": "shared_pain_point",
+      "hook": "Every \"top 10\" dashboard on Elasticsearch has the same quiet problem: the list may be wrong, and the response tells you so in a field almost nobody reads.",
+      "sources": [
+        "https://github.com/elastic/elasticsearch/blob/main/docs/reference/aggregations/search-aggregations-bucket-terms-aggregation.md",
+        "https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/search/aggregations/bucket/BucketUtils.java",
+        "https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/search/aggregations/bucket/terms/TermsAggregatorFactory.java",
+        "https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/search/aggregations/bucket/terms/AbstractInternalTerms.java"
+      ],
+      "key_numbers": "shard_size = size*1.5+10; default size 10 -> 25; error -1 = unbounded; illustration 5 shards x 300 = 1,500 missing term vs 400 top buckets, bound 2,000",
+      "lesson": "Top-N over shards is an estimate with an error bar; read doc_count_error_upper_bound or switch to an exact tool",
+      "filename": "2026-11-29-elasticsearch-terms-agg-shard-size-doc-count-error.md"
     }
   ]
 }

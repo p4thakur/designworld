@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Elasticsearch (terms aggregation)",
+      "category": "search",
+      "post_type": "contrarian",
+      "opening_style": "shared_pain_point"
+    },
+    {
       "company": "HTTP/2 Rapid Reset (Google, Go, nghttp2)",
       "category": "availability",
       "post_type": "narrative",
@@ -11,12 +17,6 @@
       "category": "caching",
       "post_type": "structured",
       "opening_style": "the_decision"
-    },
-    {
-      "company": "Prometheus (classic vs native histograms)",
-      "category": "observability",
-      "post_type": "confessional",
-      "opening_style": "specific_number"
     }
   ]
 }
