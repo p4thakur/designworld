@@ -185,6 +185,7 @@
     "prometheus-histogram-quantile-bucket-interpolation",
     "caffeine-window-tinylfu-admission-sketch",
     "http2-rapid-reset-concurrent-stream-limit",
-    "elasticsearch-terms-agg-shard-size-doc-count-error"
+    "elasticsearch-terms-agg-shard-size-doc-count-error",
+    "hotspot-biased-locking-jep374-removal"
   ]
 }

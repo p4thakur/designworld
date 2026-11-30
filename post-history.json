@@ -2296,6 +2296,25 @@
       "key_numbers": "shard_size = size*1.5+10; default size 10 -> 25; error -1 = unbounded; illustration 5 shards x 300 = 1,500 missing term vs 400 top buckets, bound 2,000",
       "lesson": "Top-N over shards is an estimate with an error bar; read doc_count_error_upper_bound or switch to an exact tool",
       "filename": "2026-11-29-elasticsearch-terms-agg-shard-size-doc-count-error.md"
+    },
+    {
+      "date": "2026-11-30",
+      "company": "OpenJDK HotSpot (biased locking, JEP 374)",
+      "topic": "Biased locking wrote the first locker's JavaThread* into the mark word so that thread could lock/unlock with no atomic op. Revocation needed a global safepoint in JDK 8 (later handshakes for single revokes); per-class bulk rebias at 20 revocations, bulk revoke at 40, decay 25,000 ms. JDK 8 delayed enabling by 4,000 ms as a workaround for startup safepoint storms. The 31-bit identity hash and 54-bit thread pointer share header bits, so identityHashCode() forces revocation. JEP 374 disabled it in JDK 15; JDK 18 obsoleted flags and deleted the 995-line biasedLocking.cpp.",
+      "category": "performance",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "For 4 seconds after every JDK 8 startup, one of HotSpot's best-known locking optimizations was switched off on purpose. The JVM was hiding from its own optimization.",
+      "sources": [
+        "https://github.com/openjdk/jdk/blob/jdk-17%2B35/src/hotspot/share/oops/markWord.hpp",
+        "https://github.com/openjdk/jdk/blob/jdk-17%2B35/src/hotspot/share/runtime/biasedLocking.cpp",
+        "https://github.com/openjdk/jdk8u/blob/master/hotspot/src/share/vm/runtime/globals.hpp",
+        "https://github.com/openjdk/jdk/commit/398a2b3c37236c0cd1b5258b517adf9edaf0b044",
+        "https://github.com/openjdk/jdk/commit/2fd7943ec191559bfb2778305daf82bcc4422028"
+      ],
+      "key_numbers": "BiasedLockingStartupDelay 4000 ms (JDK 8) -> 0 (JDK 11); bulk rebias 20, bulk revoke 40, decay 25000 ms; hash:31 vs JavaThread*:54 in 64-bit mark word; disabled JDK 15, obsolete JDK 18, 995-line biasedLocking.cpp deleted",
+      "lesson": "An optimization is a bet on a workload; when the workload changes, the upkeep stays and the payoff goes",
+      "filename": "2026-11-30-hotspot-biased-locking-jep374-removal.md"
     }
   ]
 }
