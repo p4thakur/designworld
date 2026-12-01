@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "GitLab / PostgreSQL (fast-path locking)",
+      "category": "database",
+      "post_type": "structured",
+      "opening_style": "specific_number"
+    },
+    {
       "company": "OpenJDK HotSpot (biased locking, JEP 374)",
       "category": "performance",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "search",
       "post_type": "contrarian",
       "opening_style": "shared_pain_point"
-    },
-    {
-      "company": "HTTP/2 Rapid Reset (Google, Go, nghttp2)",
-      "category": "availability",
-      "post_type": "narrative",
-      "opening_style": "mid_scene"
     }
   ]
 }

@@ -2315,6 +2315,25 @@
       "key_numbers": "BiasedLockingStartupDelay 4000 ms (JDK 8) -> 0 (JDK 11); bulk rebias 20, bulk revoke 40, decay 25000 ms; hash:31 vs JavaThread*:54 in 64-bit mark word; disabled JDK 15, obsolete JDK 18, 995-line biasedLocking.cpp deleted",
       "lesson": "An optimization is a bet on a workload; when the workload changes, the upkeep stays and the payoff goes",
       "filename": "2026-11-30-hotspot-biased-locking-jep374-removal.md"
+    },
+    {
+      "date": "2026-12-01",
+      "company": "GitLab / PostgreSQL (fast-path locking, LWLock:LockManager)",
+      "topic": "Through PG17 each backend recorded only 16 weak relation locks in its private fast-path array (FP_LOCK_SLOTS_PER_BACKEND); lock 17+ goes to the shared lock table, 16 partitions each guarded by an exclusive lock_manager LWLock. Indexes count as relations. GitLab (2023-04-05) cut main replicas 8 -> 6; ~60K qps/replica, hundreds of backends stalled on lock_manager; ~70% of heavyweight locks on slow path; projects table 57 indexes = 58 locks per query. PG18 sizes slots from max_locks_per_transaction in groups of 16 (default 64 slots, cap 1024 groups); REL_19_STABLE default 128.",
+      "category": "database",
+      "post_type": "structured",
+      "opening_style": "specific_number",
+      "hook": "GitLab's projects table had 57 indexes. PostgreSQL gave each connection 16 cheap lock slots. One SELECT needed 58.",
+      "sources": [
+        "https://gitlab.com/gitlab-com/gl-infra/scalability/-/issues/2301",
+        "https://github.com/postgres/postgres/blob/REL_17_STABLE/src/backend/storage/lmgr/lock.c",
+        "https://github.com/postgres/postgres/blob/REL_17_STABLE/src/include/storage/proc.h",
+        "https://github.com/postgres/postgres/blob/REL_18_STABLE/src/include/storage/proc.h",
+        "https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/utils/init/postinit.c"
+      ],
+      "key_numbers": "16 fast-path slots (<=PG17); 16 lock partitions; 8 -> 6 replicas; ~60K qps/replica; ~70% slow-path locks, ~60% of transactions; 57 indexes = 58 locks; 17 tables >16 indexes; PG18 default 64 slots, max 1024 groups; PG19 default max_locks_per_transaction 128",
+      "lesson": "On a hot table, index count is a read-concurrency budget, not just a write cost",
+      "filename": "2026-12-01-postgres-fast-path-16-lock-slots-gitlab-lock-manager.md"
     }
   ]
 }
