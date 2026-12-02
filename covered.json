@@ -187,6 +187,7 @@
     "http2-rapid-reset-concurrent-stream-limit",
     "elasticsearch-terms-agg-shard-size-doc-count-error",
     "hotspot-biased-locking-jep374-removal",
-    "postgres-fast-path-16-lock-slots-gitlab"
+    "postgres-fast-path-16-lock-slots-gitlab",
+    "linux-conntrack-dns-race-5-second-timeout"
   ]
 }

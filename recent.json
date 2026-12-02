@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Linux conntrack / glibc / Kubernetes (DNS 5s race)",
+      "category": "infrastructure",
+      "post_type": "narrative",
+      "opening_style": "mid_scene"
+    },
+    {
       "company": "GitLab / PostgreSQL (fast-path locking)",
       "category": "database",
       "post_type": "structured",
@@ -11,12 +17,6 @@
       "category": "performance",
       "post_type": "confessional",
       "opening_style": "cold_fact"
-    },
-    {
-      "company": "Elasticsearch (terms aggregation)",
-      "category": "search",
-      "post_type": "contrarian",
-      "opening_style": "shared_pain_point"
     }
   ]
 }

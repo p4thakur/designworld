@@ -2334,6 +2334,27 @@
       "key_numbers": "16 fast-path slots (<=PG17); 16 lock partitions; 8 -> 6 replicas; ~60K qps/replica; ~70% slow-path locks, ~60% of transactions; 57 indexes = 58 locks; 17 tables >16 indexes; PG18 default 64 slots, max 1024 groups; PG19 default max_locks_per_transaction 128",
       "lesson": "On a hot table, index count is a read-concurrency budget, not just a write cost",
       "filename": "2026-12-01-postgres-fast-path-16-lock-slots-gitlab-lock-manager.md"
+    },
+    {
+      "date": "2026-12-02",
+      "company": "Linux netfilter conntrack / glibc / Kubernetes",
+      "topic": "glibc sends A and AAAA in parallel from one UDP socket; conntrack entries are only inserted into the hash at confirm time, so two in-flight packets of one flow build two entries and the loser is dropped (insert_failed++), worse under SNAT/DNAT to different CoreDNS replicas. Resolver waits RES_TIMEOUT=5s. Kubernetes #56903 (Dec 2017). Fixes: ed07d9a021df (4.19), 4e35c1cb9460 (5.0), 6a757c07e51f (2020, IPS_NAT_CLASH 1s timeout). Workarounds: single-request-reopen, NodeLocal DNSCache.",
+      "category": "infrastructure",
+      "post_type": "narrative",
+      "opening_style": "mid_scene",
+      "hook": "The DNS lookup took 5.0 seconds. Not 4.8, not 5.3. Exactly five.",
+      "sources": [
+        "https://github.com/kubernetes/kubernetes/issues/56903",
+        "https://github.com/bminor/glibc/blob/master/resolv/res_send.c",
+        "https://github.com/bminor/glibc/blob/master/resolv/resolv.h",
+        "https://github.com/torvalds/linux/blob/master/net/netfilter/nf_conntrack_core.c",
+        "https://github.com/torvalds/linux/commit/ed07d9a021df6da53456663a76999189badc432a",
+        "https://github.com/torvalds/linux/commit/4e35c1cb9460240e983a01745b5f29fe3a4d8e39",
+        "https://github.com/torvalds/linux/commit/6a757c07e51f80ac34325fcd558490d2d1439e1b"
+      ],
+      "key_numbers": "RES_TIMEOUT 5s; delays in multiples of 5s (10-40s seen on GKE 1.8.4); fixes in 4.19, 5.0, 2020 patch with 1s clash-entry timeout",
+      "lesson": "No one was wrong: parallel queries, lazy conntrack confirmation and load-balanced DNS combine into a silent drop",
+      "filename": "2026-12-02-linux-conntrack-dns-race-5-second-timeout.md"
     }
   ]
 }
