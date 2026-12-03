@@ -188,6 +188,7 @@
     "elasticsearch-terms-agg-shard-size-doc-count-error",
     "hotspot-biased-locking-jep374-removal",
     "postgres-fast-path-16-lock-slots-gitlab",
-    "linux-conntrack-dns-race-5-second-timeout"
+    "linux-conntrack-dns-race-5-second-timeout",
+    "retry-budgets-backoff-jitter-bounds-when-not-how-many"
   ]
 }

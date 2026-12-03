@@ -2355,6 +2355,23 @@
       "key_numbers": "RES_TIMEOUT 5s; delays in multiples of 5s (10-40s seen on GKE 1.8.4); fixes in 4.19, 5.0, 2020 patch with 1s clash-entry timeout",
       "lesson": "No one was wrong: parallel queries, lazy conntrack confirmation and load-balanced DNS combine into a silent drop",
       "filename": "2026-12-02-linux-conntrack-dns-race-5-second-timeout.md"
+    },
+    {
+      "date": "2026-12-03",
+      "company": "gRPC / Twitter Finagle / Envoy",
+      "topic": "Backoff with jitter bounds when retries happen, not how many. gRPC already jitters backoff by random(0.8,1.2) and caps maxAttempts at 5, so a sustained outage still yields 5x load (125x across three retrying layers). gRFC A6 retry throttling: per-server token_count from maxTokens, -1 per failure, +tokenRatio per success, retries off at <= maxTokens/2 (10/0.1 example: 5 straight failures trip it, ~9.1% break-even). Finagle RetryBudget: deposit 1,000, withdraw 5,000 (20%), 10s TTL, 10/s floor. Envoy retry budget: 20% of active+pending, min 3.",
+      "category": "microservices",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption",
+      "hook": "Exponential backoff with jitter is the standard answer to retry storms. It answers the wrong question.",
+      "sources": [
+        "https://github.com/grpc/proposal/blob/master/A6-client-retries.md",
+        "https://github.com/twitter/finagle/blob/develop/finagle-core/src/main/scala/com/twitter/finagle/service/RetryBudget.scala",
+        "https://github.com/envoyproxy/envoy/blob/main/api/envoy/config/cluster/v3/circuit_breaker.proto"
+      ],
+      "key_numbers": "jitter random(0.8,1.2); maxAttempts cap 5; 5^3 = 125 calls; maxTokens 10, tokenRatio 0.1, threshold 5; break-even 0.1/1.1 ~ 9.1%; Finagle deposit 1,000 / withdraw 5,000 (20%), TTL 10s, 10 retries/s floor; Envoy budget 20%, min_retry_concurrency 3",
+      "lesson": "Backoff sets the payment schedule; only a retry budget sets the credit limit",
+      "filename": "2026-12-03-retry-budgets-backoff-jitter-bounds-when-not-how-many.md"
     }
   ]
 }
