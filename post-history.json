@@ -2372,6 +2372,28 @@
       "key_numbers": "jitter random(0.8,1.2); maxAttempts cap 5; 5^3 = 125 calls; maxTokens 10, tokenRatio 0.1, threshold 5; break-even 0.1/1.1 ~ 9.1%; Finagle deposit 1,000 / withdraw 5,000 (20%), TTL 10s, 10 retries/s floor; Envoy budget 20%, min_retry_concurrency 3",
       "lesson": "Backoff sets the payment schedule; only a retry budget sets the credit limit",
       "filename": "2026-12-03-retry-budgets-backoff-jitter-bounds-when-not-how-many.md"
+    },
+    {
+      "date": "2026-12-04",
+      "company": "Redis",
+      "topic": "Pub/Sub has no queue: the subscriber's output buffer is the only copy; client-output-buffer-limit pubsub 32mb 8mb 60 disconnects slow subscribers and discards the backlog; PUBLISH counts close-pending clients; at-most-once, Streams for replay",
+      "category": "real-time",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "Redis Pub/Sub has no queue. An undelivered message lives in exactly one place: the subscriber's output buffer. By default Redis lets that buffer reach 32MB, or sit above 8MB for over 60 seconds, and then hangs up.",
+      "sources": [
+        "https://github.com/redis/redis/blob/unstable/redis.conf",
+        "https://github.com/redis/redis/blob/unstable/src/networking.c",
+        "https://github.com/redis/redis/blob/unstable/src/pubsub.c",
+        "https://github.com/redis/redis/blob/unstable/src/config.c",
+        "https://github.com/redis/docs/blob/main/content/develop/pubsub/_index.md",
+        "https://github.com/redis/docs/blob/main/content/commands/publish.md",
+        "https://github.com/redis/redis/blob/2.6/00-RELEASENOTES",
+        "https://github.com/redis/redis/blob/5.0/00-RELEASENOTES"
+      ],
+      "key_numbers": "pubsub hard 32MB, soft 8MB for >60s; replica 256mb/64mb/60; normal unlimited; unauthenticated 1,024 bytes; PUBLISH 2.0, limits 2.6, Streams 5.0; derived: stalled 1KB x 1,000/s subscriber killed ~33s (~32,800 msgs), 90% drain killed ~142s (~14,200 msgs)",
+      "lesson": "Pub/Sub is a doorbell, not a mailbox: between its memory and your message, Redis protects its memory",
+      "filename": "2026-12-04-redis-pubsub-output-buffer-slow-subscriber.md"
     }
   ]
 }
