@@ -190,6 +190,7 @@
     "postgres-fast-path-16-lock-slots-gitlab",
     "linux-conntrack-dns-race-5-second-timeout",
     "retry-budgets-backoff-jitter-bounds-when-not-how-many",
-    "redis-pubsub-output-buffer-slow-subscriber"
+    "redis-pubsub-output-buffer-slow-subscriber",
+    "rocksdb-integrated-blobdb-key-value-separation"
   ]
 }

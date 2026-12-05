@@ -2394,6 +2394,25 @@
       "key_numbers": "pubsub hard 32MB, soft 8MB for >60s; replica 256mb/64mb/60; normal unlimited; unauthenticated 1,024 bytes; PUBLISH 2.0, limits 2.6, Streams 5.0; derived: stalled 1KB x 1,000/s subscriber killed ~33s (~32,800 msgs), 90% drain killed ~142s (~14,200 msgs)",
       "lesson": "Pub/Sub is a doorbell, not a mailbox: between its memory and your message, Redis protects its memory",
       "filename": "2026-12-04-redis-pubsub-output-buffer-slow-subscriber.md"
+    },
+    {
+      "date": "2026-12-05",
+      "company": "RocksDB (Meta)",
+      "topic": "Integrated BlobDB: key-value separation rebuilt inside the engine; blob files written by flush/compaction; overwrite write amp 6.1-6.8 -> 1.4-1.7; GC off by default and forced GC no-op at threshold 1.0",
+      "category": "storage",
+      "post_type": "structured",
+      "opening_style": "the_decision",
+      "hook": "RocksDB's team looked at large-value workloads and made a blunt call: stop sorting the values.",
+      "sources": [
+        "https://github.com/facebook/rocksdb/blob/main/docs/_posts/2021-05-26-integrated-blob-db.markdown",
+        "https://github.com/facebook/rocksdb/blob/main/include/rocksdb/advanced_options.h",
+        "https://github.com/facebook/rocksdb/blob/main/db/version_set.cc",
+        "https://github.com/facebook/rocksdb/blob/main/HISTORY.md",
+        "https://www.usenix.org/system/files/conference/fast16/fast16-papers-lu.pdf"
+      ],
+      "key_numbers": "overwrite write amp leveled 6.1-6.8 / universal 5.7-6.2 -> BlobDB 1.4-1.7; stalls ~40-70% -> none below 1MB; throughput 2.1-3.5x vs leveled; point-lookup/write mix 10.8-12.5 -> 1.4-1.8; 1MB initial compaction >100x faster; legacy vs integrated 4.6x/2.3x; defaults blob_file_size 256MB, age_cutoff 0.25, force_threshold 1.0, GC off; experimental in 6.18.0 (2021-02-19)",
+      "lesson": "An LSM's cost was never the sorting, it was dragging bytes that didn't need sorting; key-value separation trades write amp for space amp",
+      "filename": "2026-12-05-rocksdb-integrated-blobdb-key-value-separation.md"
     }
   ]
 }
