@@ -192,6 +192,7 @@
     "retry-budgets-backoff-jitter-bounds-when-not-how-many",
     "redis-pubsub-output-buffer-slow-subscriber",
     "rocksdb-integrated-blobdb-key-value-separation",
-    "kafka-kip101-high-watermark-truncation-leader-epoch"
+    "kafka-kip101-high-watermark-truncation-leader-epoch",
+    "connection-pool-sizing-smaller-is-faster"
   ]
 }

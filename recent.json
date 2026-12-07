@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "HikariCP / Oracle RWP / PostgreSQL (connection pool sizing)",
+      "category": "database",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption"
+    },
+    {
       "company": "Apache Kafka (KIP-101 leader epoch vs high-watermark truncation)",
       "category": "messaging",
       "post_type": "narrative",
@@ -11,12 +17,6 @@
       "category": "storage",
       "post_type": "structured",
       "opening_style": "the_decision"
-    },
-    {
-      "company": "Redis (Pub/Sub output buffer limits)",
-      "category": "real-time",
-      "post_type": "confessional",
-      "opening_style": "cold_fact"
     }
   ]
 }

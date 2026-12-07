@@ -2433,6 +2433,25 @@
       "key_numbers": "PartitionLeaderEpoch Int32 (4 bytes) in batch header; fallback when IBP < 0.11.0-IV2; follower HW = min(LEO, leader HW); KIP-279 in 2.0",
       "lesson": "The high watermark answers 'what is committed', not 'where do our logs diverge'; recovery needs the epoch",
       "filename": "2026-12-06-kafka-kip101-high-watermark-truncation-leader-epoch.md"
+    },
+    {
+      "date": "2026-12-07",
+      "company": "HikariCP / Oracle Real-World Performance / PostgreSQL",
+      "topic": "Bigger connection pools make latency worse: Oracle RWP demo 2048 -> 96 connections took response time ~100ms -> ~2ms; Postgres GetSnapshotData loops over every connected backend (idle included) under ProcArrayLock through PG13; PG 9.2 PGXACT packing and PG14 dense xids + snapshot reuse; starting formula cores*2 + effective spindles.",
+      "category": "database",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption",
+      "hook": "When the database gets slow, the first instinct is to raise the connection pool. 50 becomes 200. 200 becomes 1,000. It almost always makes things worse.",
+      "sources": [
+        "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing",
+        "https://github.com/postgres/postgres/blob/REL_13_STABLE/src/backend/storage/ipc/procarray.c",
+        "https://github.com/postgres/postgres/blob/REL_13_STABLE/src/include/storage/proc.h",
+        "https://github.com/postgres/postgres/blob/REL_14_STABLE/src/backend/storage/ipc/procarray.c",
+        "https://github.com/postgres/postgres/blob/REL_14_STABLE/doc/src/sgml/release-14.sgml"
+      ],
+      "key_numbers": "2048 -> 96 connections; ~100ms -> ~2ms; connections = cores*2 + effective spindles; 4-core box ~10; max_connections default 100; pool-lock minimum Tn*(Cm-1)+1",
+      "lesson": "A pool is an admission limit, not capacity; let excess work wait in the app, not inside the database",
+      "filename": "2026-12-07-connection-pool-sizing-smaller-is-faster.md"
     }
   ]
 }
