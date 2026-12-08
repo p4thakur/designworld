@@ -193,6 +193,7 @@
     "redis-pubsub-output-buffer-slow-subscriber",
     "rocksdb-integrated-blobdb-key-value-separation",
     "kafka-kip101-high-watermark-truncation-leader-epoch",
-    "connection-pool-sizing-smaller-is-faster"
+    "connection-pool-sizing-smaller-is-faster",
+    "redis-lazyfree-defaults-unlink-valkey-flip"
   ]
 }

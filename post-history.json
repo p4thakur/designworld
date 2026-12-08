@@ -2452,6 +2452,28 @@
       "key_numbers": "2048 -> 96 connections; ~100ms -> ~2ms; connections = cores*2 + effective spindles; 4-core box ~10; max_connections default 100; pool-lock minimum Tn*(Cm-1)+1",
       "lesson": "A pool is an admission limit, not capacity; let excess work wait in the app, not inside the database",
       "filename": "2026-12-07-connection-pool-sizing-smaller-is-faster.md"
+    },
+    {
+      "date": "2026-12-08",
+      "company": "Redis / Valkey",
+      "topic": "Redis 4.0 (Jul 2017) added UNLINK/FLUSHALL ASYNC, but expire, eviction, overwrite, replica flush and (6.0+) DEL default to synchronous freeing through Redis 8.x; lazyfree.c only goes async above free effort 64 with refcount 1; Valkey 8.0 (Sep 2024) flipped all lazyfree defaults to yes.",
+      "category": "caching",
+      "post_type": "confessional",
+      "opening_style": "specific_number",
+      "hook": "Redis 4.0 shipped a non-blocking delete in July 2017. Eight years later, Redis 8 still ships with expiry, eviction and DEL all freeing memory on the main thread by default.",
+      "sources": [
+        "https://raw.githubusercontent.com/redis/redis/4.0/redis.conf",
+        "https://raw.githubusercontent.com/redis/redis/4.0/00-RELEASENOTES",
+        "https://github.com/redis/redis/blob/4.0/src/lazyfree.c",
+        "https://github.com/redis/redis/blob/7.2/src/lazyfree.c",
+        "https://raw.githubusercontent.com/redis/redis/6.0/00-RELEASENOTES",
+        "https://github.com/redis/redis/blob/8.2/redis.conf",
+        "https://github.com/valkey-io/valkey/blob/8.0.0/valkey.conf",
+        "https://github.com/valkey-io/valkey/blob/8.0.0/00-RELEASENOTES"
+      ],
+      "key_numbers": "Redis 4.0 GA 14 Jul 2017; LAZYFREE_THRESHOLD 64; refcount == 1; 6.0 GA 30 Apr 2020 adds lazyfree-lazy-user-del; Valkey 8.0 GA 15 Sep 2024 defaults yes; Redis 8.0/8.2 defaults no",
+      "lesson": "A safety mechanism you must opt into only protects people who already know the problem exists",
+      "filename": "2026-12-08-redis-lazyfree-defaults-unlink-valkey-flip.md"
     }
   ]
 }
