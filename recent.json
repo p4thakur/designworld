@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Go runtime (GOMEMLIMIT soft memory limit, GC CPU limiter)",
+      "category": "stability",
+      "post_type": "structured",
+      "opening_style": "shared_pain_point"
+    },
+    {
       "company": "Redis / Valkey (lazy freeing defaults: UNLINK vs DEL/expire/evict)",
       "category": "caching",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "database",
       "post_type": "contrarian",
       "opening_style": "challenge_assumption"
-    },
-    {
-      "company": "Apache Kafka (KIP-101 leader epoch vs high-watermark truncation)",
-      "category": "messaging",
-      "post_type": "narrative",
-      "opening_style": "mid_scene"
     }
   ]
 }

@@ -2474,6 +2474,24 @@
       "key_numbers": "Redis 4.0 GA 14 Jul 2017; LAZYFREE_THRESHOLD 64; refcount == 1; 6.0 GA 30 Apr 2020 adds lazyfree-lazy-user-del; Valkey 8.0 GA 15 Sep 2024 defaults yes; Redis 8.0/8.2 defaults no",
       "lesson": "A safety mechanism you must opt into only protects people who already know the problem exists",
       "filename": "2026-12-08-redis-lazyfree-defaults-unlink-valkey-flip.md"
+    },
+    {
+      "date": "2026-12-09",
+      "company": "Go runtime",
+      "topic": "Go 1.19 GOMEMLIMIT soft memory limit (Sys - HeapReleased); deliberately soft: leaky-bucket GC CPU limiter (jvmquake-inspired, 1 CPU-second per GOMAXPROCS, never negative) caps GC at ~50% and lets memory exceed the limit instead of death-spiraling; replaced heap ballasts/low GOGC/FreeOSMemory folklore; Google's SetMaxHeap predecessor trialed ~4 years.",
+      "category": "stability",
+      "post_type": "structured",
+      "opening_style": "shared_pain_point",
+      "hook": "Every Go service in a container has the same problem: the garbage collector has no idea how much memory the container has.",
+      "sources": [
+        "https://github.com/golang/proposal/blob/master/design/48409-soft-memory-limit.md",
+        "https://github.com/golang/go/blob/release-branch.go1.19/src/runtime/mgclimit.go",
+        "https://github.com/golang/website/blob/master/_content/doc/go1.19.md",
+        "https://github.com/golang/website/blob/master/_content/doc/gc-guide.html"
+      ],
+      "key_numbers": "GOGC default 100 (~2x live heap); GC CPU limit ~50%; bucket capacity 1e9 ns per P (2*GOMAXPROCS CPU-second window); misconfigured limit at most 2x slowdown; 5-10% headroom; SetMaxHeap ~4 years at Google with 10% runway; design doc 15 Sep 2021",
+      "lesson": "A limit that can't bend becomes the outage; the best safety mechanisms know exactly when to give up",
+      "filename": "2026-12-09-go-gomemlimit-soft-limit-gc-cpu-cap.md"
     }
   ]
 }
