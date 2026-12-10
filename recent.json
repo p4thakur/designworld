@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Elasticsearch (Zen1 minimum_master_nodes -> Zen2 voting configurations)",
+      "category": "search",
+      "post_type": "narrative",
+      "opening_style": "mid_scene"
+    },
+    {
       "company": "Go runtime (GOMEMLIMIT soft memory limit, GC CPU limiter)",
       "category": "stability",
       "post_type": "structured",
@@ -11,12 +17,6 @@
       "category": "caching",
       "post_type": "confessional",
       "opening_style": "specific_number"
-    },
-    {
-      "company": "HikariCP / Oracle RWP / PostgreSQL (connection pool sizing)",
-      "category": "database",
-      "post_type": "contrarian",
-      "opening_style": "challenge_assumption"
     }
   ]
 }

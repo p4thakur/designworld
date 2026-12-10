@@ -195,6 +195,7 @@
     "kafka-kip101-high-watermark-truncation-leader-epoch",
     "connection-pool-sizing-smaller-is-faster",
     "redis-lazyfree-defaults-unlink-valkey-flip",
-    "go-gomemlimit-soft-limit-gc-cpu-cap"
+    "go-gomemlimit-soft-limit-gc-cpu-cap",
+    "elasticsearch-zen2-minimum-master-nodes-voting-config"
   ]
 }
