@@ -196,6 +196,7 @@
     "connection-pool-sizing-smaller-is-faster",
     "redis-lazyfree-defaults-unlink-valkey-flip",
     "go-gomemlimit-soft-limit-gc-cpu-cap",
-    "elasticsearch-zen2-minimum-master-nodes-voting-config"
+    "elasticsearch-zen2-minimum-master-nodes-voting-config",
+    "postgres-listen-notify-global-commit-lock"
   ]
 }

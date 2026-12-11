@@ -2513,6 +2513,25 @@
       "key_numbers": "quorum (n/2)+1; docs default 1, code default -1; 3->5 masters means 2->3; 4 master-eligible -> 3 voters; auto-shrink floor 3; tolerate loss of 1 with >=3 masters",
       "lesson": "The old setting asked operators for a number; the new design asks for names, once, and remembers them",
       "filename": "2026-12-10-elasticsearch-zen2-minimum-master-nodes-voting-config.md"
+    },
+    {
+      "date": "2026-12-11",
+      "company": "PostgreSQL",
+      "topic": "Every NOTIFYing transaction takes AccessExclusiveLock on a shared object for 'database 0' in PreCommit_Notify(), held across RecordTransactionCommit() (WAL flush), so NOTIFY commits serialize instance-wide to keep the single pg_notify queue in commit order. Present since 9.0, still in master; v19 adds a shared dshash channel table so only interested listeners are signaled (through v18 every listener in the database was woken), but keeps the lock. NOTIFY docs don't mention it.",
+      "category": "messaging",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption",
+      "hook": "\"Just use Postgres\" is great advice. Right up until Postgres becomes your message bus.",
+      "sources": [
+        "https://github.com/postgres/postgres/blob/master/src/backend/commands/async.c",
+        "https://github.com/postgres/postgres/blob/master/src/backend/access/transam/xact.c",
+        "https://github.com/postgres/postgres/blob/REL9_0_STABLE/src/backend/commands/async.c",
+        "https://github.com/postgres/postgres/blob/REL_17_STABLE/src/backend/commands/async.c",
+        "https://github.com/postgres/postgres/blob/master/doc/src/sgml/ref/notify.sgml"
+      ],
+      "key_numbers": "lock on database 0 (OID 0), AccessExclusiveLock; held across commit WAL flush; since 9.0 (2010); queue 8GB default (max_notify_queue_pages=1048576); v19 shared channel table",
+      "lesson": "NOTIFY isn't slow, it's ordered; global commit order costs a global lock",
+      "filename": "2026-12-11-postgres-listen-notify-global-commit-lock.md"
     }
   ]
 }
