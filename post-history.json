@@ -2532,6 +2532,26 @@
       "key_numbers": "lock on database 0 (OID 0), AccessExclusiveLock; held across commit WAL flush; since 9.0 (2010); queue 8GB default (max_notify_queue_pages=1048576); v19 shared channel table",
       "lesson": "NOTIFY isn't slow, it's ordered; global commit order costs a global lock",
       "filename": "2026-12-11-postgres-listen-notify-global-commit-lock.md"
+    },
+    {
+      "date": "2026-12-12",
+      "company": "MySQL",
+      "topic": "MySQL query cache: results keyed on exact query bytes, checked before parsing; one cache-wide lock (structure_guard_mutex) for lookups, stores and invalidations; lookups use a 50 ms timed wait then skip the cache, table invalidation waits with no timeout and purges every cached query that read the table. Default OFF from 5.6.8, deprecated 5.7.20, sql_cache.cc removed in 8.0.3.",
+      "category": "database",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "MySQL once shipped a cache that could answer a repeated SELECT without parsing it, planning it, or opening a single table. In 2017 the MySQL team announced they were deleting it.",
+      "sources": [
+        "https://github.com/mysql/mysql-server/blob/5.7/sql/sql_cache.cc",
+        "https://github.com/mysql/mysql-server/blob/5.7/sql/mysqld.cc",
+        "https://github.com/mysql/mysql-server/blob/mysql-5.6.8/sql/sys_vars.cc",
+        "https://github.com/mysql/mysql-server/blob/mysql-5.7.20/sql/sys_vars.cc",
+        "https://github.com/mysql/mysql-server/tree/mysql-8.0.3/sql",
+        "https://dev.mysql.com/blog-archive/mysql-8-0-retiring-support-for-the-query-cache/"
+      ],
+      "key_numbers": "50 ms lookup lock timeout; 5.5 type ON/size 0; 5.6.8 type OFF/size 1 MB; deprecated 5.7.20; removed 8.0.3",
+      "lesson": "A cache inside the database knows exactly when data changes; that correctness was bought with a global lock on every write",
+      "filename": "2026-12-12-mysql-query-cache-global-lock-retired.md"
     }
   ]
 }

@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "MySQL (query cache global lock, retired in 8.0)",
+      "category": "database",
+      "post_type": "confessional",
+      "opening_style": "cold_fact"
+    },
+    {
       "company": "PostgreSQL (LISTEN/NOTIFY global commit lock)",
       "category": "messaging",
       "post_type": "contrarian",
@@ -11,12 +17,6 @@
       "category": "search",
       "post_type": "narrative",
       "opening_style": "mid_scene"
-    },
-    {
-      "company": "Go runtime (GOMEMLIMIT soft memory limit, GC CPU limiter)",
-      "category": "stability",
-      "post_type": "structured",
-      "opening_style": "shared_pain_point"
     }
   ]
 }
