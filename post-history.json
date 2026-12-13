@@ -2552,6 +2552,25 @@
       "key_numbers": "50 ms lookup lock timeout; 5.5 type ON/size 0; 5.6.8 type OFF/size 1 MB; deprecated 5.7.20; removed 8.0.3",
       "lesson": "A cache inside the database knows exactly when data changes; that correctness was bought with a global lock on every write",
       "filename": "2026-12-12-mysql-query-cache-global-lock-retired.md"
+    },
+    {
+      "date": "2026-12-13",
+      "company": "Go runtime",
+      "topic": "Go goroutine preemption: through 1.13 only at function prologues (stack guard poisoned to 0xfffffade), so call-free loops delayed GC STW and could hang programs; loop back-edge checks cost 7.8% geomean; Go 1.14 sysmon preempts G running >10ms by sending SIGURG, handler fakes a call to asyncPreempt at async safe-points, conservative scan of innermost frame; more EINTR; asyncpreemptoff=1.",
+      "category": "performance",
+      "post_type": "structured",
+      "opening_style": "shared_pain_point",
+      "hook": "Before Go 1.14, one loop with no function calls could stall an entire Go program. The runtime had no way to interrupt it.",
+      "sources": [
+        "https://github.com/golang/proposal/blob/master/design/24543-non-cooperative-preemption.md",
+        "https://github.com/golang/go/blob/master/src/runtime/preempt.go",
+        "https://github.com/golang/go/blob/master/src/runtime/signal_unix.go",
+        "https://github.com/golang/go/blob/master/src/runtime/proc.go",
+        "https://github.com/golang/go/blob/release-branch.go1.14/doc/go1.14.html"
+      ],
+      "key_numbers": "7.8% geomean slowdown for loop checks; 10ms forcePreemptNS; stackPreempt 0xfffffade; 8 linked freeze issues",
+      "lesson": "When a check on the hot path costs 8%, stop checking; make the rare path do the work",
+      "filename": "2026-12-13-go-async-preemption-sigurg-tight-loops.md"
     }
   ]
 }

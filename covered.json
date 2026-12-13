@@ -198,6 +198,7 @@
     "go-gomemlimit-soft-limit-gc-cpu-cap",
     "elasticsearch-zen2-minimum-master-nodes-voting-config",
     "postgres-listen-notify-global-commit-lock",
-    "mysql-query-cache-global-lock-retired"
+    "mysql-query-cache-global-lock-retired",
+    "go-async-preemption-sigurg-tight-loops"
   ]
 }

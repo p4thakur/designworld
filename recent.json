@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Go runtime (async preemption via SIGURG, Go 1.14)",
+      "category": "performance",
+      "post_type": "structured",
+      "opening_style": "shared_pain_point"
+    },
+    {
       "company": "MySQL (query cache global lock, retired in 8.0)",
       "category": "database",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "messaging",
       "post_type": "contrarian",
       "opening_style": "challenge_assumption"
-    },
-    {
-      "company": "Elasticsearch (Zen1 minimum_master_nodes -> Zen2 voting configurations)",
-      "category": "search",
-      "post_type": "narrative",
-      "opening_style": "mid_scene"
     }
   ]
 }
