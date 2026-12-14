@@ -2571,6 +2571,23 @@
       "key_numbers": "7.8% geomean slowdown for loop checks; 10ms forcePreemptNS; stackPreempt 0xfffffade; 8 linked freeze issues",
       "lesson": "When a check on the hot path costs 8%, stop checking; make the rare path do the work",
       "filename": "2026-12-13-go-async-preemption-sigurg-tight-loops.md"
+    },
+    {
+      "date": "2026-12-14",
+      "company": "OpenTelemetry Collector",
+      "topic": "OTel tail sampling is stateful: all spans of a trace must hit one collector; two-tier load_balancing exporter routes CRC32(traceID) over a 131,071-position ring with 200 points per backend; resizing tier 2 reroutes ~R/N routes and DNS resolvers (5s poll) disagree briefly, so in-flight traces split and get decided twice; num_traces 50,000 circular buffer with 30s decision_wait evicts undecided traces above ~1,667 new traces/s; late spans re-decided without decision_cache.",
+      "category": "observability",
+      "post_type": "narrative",
+      "opening_style": "mid_scene",
+      "hook": "The tail sampler kept the failing span from checkout and dropped the rest of the trace. Same trace ID. Two collectors. Two different decisions.",
+      "sources": [
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md",
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md",
+        "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/consistent_hashing.go"
+      ],
+      "key_numbers": "decision_wait 30s; num_traces 50,000; ring 131,071 positions; 200 points per backend; ~R/N routes rerouted; DNS interval 5s; ~1,667 traces/s derived",
+      "lesson": "Tail sampling moves the cost of keeping everything into a stateful tier that hates being resized",
+      "filename": "2026-12-14-otel-tail-sampling-loadbalancing-ring-reshuffle.md"
     }
   ]
 }

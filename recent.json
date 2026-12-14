@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "OpenTelemetry Collector (tail_sampling + load_balancing exporter)",
+      "category": "observability",
+      "post_type": "narrative",
+      "opening_style": "mid_scene"
+    },
+    {
       "company": "Go runtime (async preemption via SIGURG, Go 1.14)",
       "category": "performance",
       "post_type": "structured",
@@ -11,12 +17,6 @@
       "category": "database",
       "post_type": "confessional",
       "opening_style": "cold_fact"
-    },
-    {
-      "company": "PostgreSQL (LISTEN/NOTIFY global commit lock)",
-      "category": "messaging",
-      "post_type": "contrarian",
-      "opening_style": "challenge_assumption"
     }
   ]
 }

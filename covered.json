@@ -199,6 +199,7 @@
     "elasticsearch-zen2-minimum-master-nodes-voting-config",
     "postgres-listen-notify-global-commit-lock",
     "mysql-query-cache-global-lock-retired",
-    "go-async-preemption-sigurg-tight-loops"
+    "go-async-preemption-sigurg-tight-loops",
+    "otel-tail-sampling-loadbalancing-ring-reshuffle"
   ]
 }
