@@ -200,6 +200,7 @@
     "postgres-listen-notify-global-commit-lock",
     "mysql-query-cache-global-lock-retired",
     "go-async-preemption-sigurg-tight-loops",
-    "otel-tail-sampling-loadbalancing-ring-reshuffle"
+    "otel-tail-sampling-loadbalancing-ring-reshuffle",
+    "ext4-delalloc-auto-da-alloc-rename-heuristic"
   ]
 }

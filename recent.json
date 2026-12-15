@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Linux ext4 (delayed allocation + auto_da_alloc)",
+      "category": "storage",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption"
+    },
+    {
       "company": "OpenTelemetry Collector (tail_sampling + load_balancing exporter)",
       "category": "observability",
       "post_type": "narrative",
@@ -11,12 +17,6 @@
       "category": "performance",
       "post_type": "structured",
       "opening_style": "shared_pain_point"
-    },
-    {
-      "company": "MySQL (query cache global lock, retired in 8.0)",
-      "category": "database",
-      "post_type": "confessional",
-      "opening_style": "cold_fact"
     }
   ]
 }

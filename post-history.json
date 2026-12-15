@@ -2588,6 +2588,26 @@
       "key_numbers": "decision_wait 30s; num_traces 50,000; ring 131,071 positions; 200 points per backend; ~R/N routes rerouted; DNS interval 5s; ~1,667 traces/s derived",
       "lesson": "Tail sampling moves the cost of keeping everything into a stateful tier that hates being resized",
       "filename": "2026-12-14-otel-tail-sampling-loadbalancing-ring-reshuffle.md"
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Linux ext4",
+      "topic": "write-temp-then-rename is atomic, not durable: ext4 delayed allocation leaves new data unallocated (dirty expire 30s) while the journal commits the rename within 5s, so a crash yields a zero-length file. The docs call these apps 'broken' but ship auto_da_alloc (default on). The rename hook only fires if (new.inode), i.e. when replacing an existing file. ext4_alloc_da_blocks() is filemap_flush(), which doesn't wait. The ordering guarantee holds only in data=ordered. Correct pattern: fsync(tmp), rename, fsync(dir).",
+      "category": "storage",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption",
+      "hook": "rename() is atomic. That's why write-to-temp-then-rename is the \"safe\" way to update a file. Atomic isn't durable.",
+      "sources": [
+        "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/ext4.rst",
+        "https://raw.githubusercontent.com/torvalds/linux/master/fs/ext4/namei.c",
+        "https://raw.githubusercontent.com/torvalds/linux/master/fs/ext4/inode.c",
+        "https://raw.githubusercontent.com/torvalds/linux/master/fs/ext4/file.c",
+        "https://raw.githubusercontent.com/torvalds/linux/master/mm/page-writeback.c",
+        "https://raw.githubusercontent.com/mkerrisk/man-pages/master/man/man2/fsync.2"
+      ],
+      "key_numbers": "commit 5s default; dirty_expire_centisecs 3000 (30s); dirty_writeback 5s; rename hook only when target exists",
+      "lesson": "A filesystem heuristic that covers for missing fsync makes wrong code pass more often; the only contract is fsync(tmp), rename, fsync(dir)",
+      "filename": "2026-12-15-ext4-delalloc-auto-da-alloc-rename-heuristic.md"
     }
   ]
 }
