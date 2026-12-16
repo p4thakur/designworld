@@ -201,6 +201,7 @@
     "mysql-query-cache-global-lock-retired",
     "go-async-preemption-sigurg-tight-loops",
     "otel-tail-sampling-loadbalancing-ring-reshuffle",
-    "ext4-delalloc-auto-da-alloc-rename-heuristic"
+    "ext4-delalloc-auto-da-alloc-rename-heuristic",
+    "elasticsearch-mapping-types-removal-bad-analogy"
   ]
 }

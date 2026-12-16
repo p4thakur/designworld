@@ -2608,6 +2608,25 @@
       "key_numbers": "commit 5s default; dirty_expire_centisecs 3000 (30s); dirty_writeback 5s; rename hook only when target exists",
       "lesson": "A filesystem heuristic that covers for missing fsync makes wrong code pass more often; the only contract is fsync(tmp), rename, fsync(dir)",
       "filename": "2026-12-15-ext4-delalloc-auto-da-alloc-rename-heuristic.md"
+    },
+    {
+      "date": "2026-12-16",
+      "company": "Elasticsearch",
+      "topic": "Mapping types shipped as 'index ~ database, type ~ table'; the docs later call it 'a bad analogy that led to incorrect assumptions.' Same-named fields across types were one Lucene field with one mapping. Norms reserved 1 byte per doc per field (M docs -> M bytes per field), so mixing entities made sparse indices. _uid was type + '#' + id. Unwind: 5.6 single_type + join, 6.x one type, 7.0 deprecated (_doc = endpoint), 8.0 removed.",
+      "category": "search",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "Elasticsearch's reference docs contain a sentence few vendors ever write about their own core abstraction: \"This was a bad analogy that led to incorrect assumptions.\"",
+      "sources": [
+        "https://raw.githubusercontent.com/elastic/elasticsearch/7.17/docs/reference/mapping/removal_of_types.asciidoc",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/5.6/core/src/main/java/org/elasticsearch/index/mapper/Uid.java",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/6.8/server/src/main/java/org/elasticsearch/index/mapper/MapperService.java",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/5.6/docs/reference/how-to/general.asciidoc",
+        "https://raw.githubusercontent.com/apache/lucene-solr/releases/lucene-solr/7.0.0/lucene/CHANGES.txt"
+      ],
+      "key_numbers": "norms 1 byte/doc/field; M docs -> M bytes per field; _uid = type#id; 5.6 -> 6.x -> 7.0 -> 8.0",
+      "lesson": "A familiar analogy buys adoption on day one and a multi-version migration later; the fix was retiring the mental model, not the bytes",
+      "filename": "2026-12-16-elasticsearch-mapping-types-removal-bad-analogy.md"
     }
   ]
 }
