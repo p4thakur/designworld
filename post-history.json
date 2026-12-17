@@ -2627,6 +2627,24 @@
       "key_numbers": "norms 1 byte/doc/field; M docs -> M bytes per field; _uid = type#id; 5.6 -> 6.x -> 7.0 -> 8.0",
       "lesson": "A familiar analogy buys adoption on day one and a multi-version migration later; the fix was retiring the mental model, not the bytes",
       "filename": "2026-12-16-elasticsearch-mapping-types-removal-bad-analogy.md"
+    },
+    {
+      "date": "2026-12-17",
+      "company": "AWS Route 53",
+      "topic": "Shuffle sharding: 4 of 2,048 virtual name servers per hosted zone (C(2048,4) = 730,862,190,080). Random shards touch more neighbors (~0.78% share 1+ server vs 0.2% with 512 fixed groups) but almost none fully. Infima's StatefulSearchingShuffleSharder caps overlap by storing every (maxOverlap+1)-subset of each shard and backtracking. Requires client retry; hash sharder seeds from MD5(seed+id) and warns about targeted collision attacks.",
+      "category": "availability",
+      "post_type": "structured",
+      "opening_style": "specific_number",
+      "hook": "Route 53 splits its capacity into 2,048 virtual name servers and gives every hosted zone 4 of them. That's 730,862,190,080 possible combinations.",
+      "sources": [
+        "https://raw.githubusercontent.com/awslabs/route53-infima/master/README.md",
+        "https://raw.githubusercontent.com/awslabs/route53-infima/master/src/main/java/com/amazonaws/services/route53/infima/StatefulSearchingShuffleSharder.java",
+        "https://raw.githubusercontent.com/awslabs/route53-infima/master/src/main/java/com/amazonaws/services/route53/infima/SimpleSignatureShuffleSharder.java",
+        "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/"
+      ],
+      "key_numbers": "2048 servers, 4 per zone, 730,862,190,080 shards; 0.78% vs 0.2%; max overlap 2; 4 triples saved per shard",
+      "lesson": "Isolation is a contract between server and client: unique shards bound the blast radius only if clients retry the next endpoint",
+      "filename": "2026-12-17-aws-route53-shuffle-sharding-max-overlap-two.md"
     }
   ]
 }

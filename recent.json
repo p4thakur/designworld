@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "AWS Route 53 (shuffle sharding, Infima)",
+      "category": "availability",
+      "post_type": "structured",
+      "opening_style": "specific_number"
+    },
+    {
       "company": "Elasticsearch (removal of mapping types)",
       "category": "search",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "storage",
       "post_type": "contrarian",
       "opening_style": "challenge_assumption"
-    },
-    {
-      "company": "OpenTelemetry Collector (tail_sampling + load_balancing exporter)",
-      "category": "observability",
-      "post_type": "narrative",
-      "opening_style": "mid_scene"
     }
   ]
 }
