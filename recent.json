@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Redis / Valkey (full-sync replication, rdb channel)",
+      "category": "caching",
+      "post_type": "narrative",
+      "opening_style": "mid_scene"
+    },
+    {
       "company": "AWS Route 53 (shuffle sharding, Infima)",
       "category": "availability",
       "post_type": "structured",
@@ -11,12 +17,6 @@
       "category": "search",
       "post_type": "confessional",
       "opening_style": "cold_fact"
-    },
-    {
-      "company": "Linux ext4 (delayed allocation + auto_da_alloc)",
-      "category": "storage",
-      "post_type": "contrarian",
-      "opening_style": "challenge_assumption"
     }
   ]
 }

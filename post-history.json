@@ -2645,6 +2645,26 @@
       "key_numbers": "2048 servers, 4 per zone, 730,862,190,080 shards; 0.78% vs 0.2%; max overlap 2; 4 triples saved per shard",
       "lesson": "Isolation is a contract between server and client: unique shards bound the blast radius only if clients retry the next endpoint",
       "filename": "2026-12-17-aws-route53-shuffle-sharding-max-overlap-two.md"
+    },
+    {
+      "date": "2026-12-18",
+      "company": "Redis / Valkey",
+      "topic": "Full-sync loop: classic sync buffers writes in the primary's replica output buffer (256mb/64mb/60s); disconnect, PSYNC misses 1MB backlog, re-fork. Valkey 8 dual-channel / Redis 8 rdb channel stream RDB on a second connection and buffer writes on the replica; replica-full-sync-buffer-limit 0 inherits 256MB so the buffer moved, not vanished. Old path piped RDB through main thread due to TLS.",
+      "category": "caching",
+      "post_type": "narrative",
+      "opening_style": "mid_scene",
+      "hook": "The replica asked for a full sync. The primary forked, started streaming the snapshot, and about a minute later dropped the connection.",
+      "sources": [
+        "https://raw.githubusercontent.com/redis/redis/unstable/redis.conf",
+        "https://raw.githubusercontent.com/redis/redis/unstable/src/replication.c",
+        "https://raw.githubusercontent.com/redis/redis/unstable/src/config.c",
+        "https://raw.githubusercontent.com/redis/redis/8.0/00-RELEASENOTES",
+        "https://raw.githubusercontent.com/valkey-io/valkey/unstable/valkey.conf",
+        "https://raw.githubusercontent.com/valkey-io/valkey/8.0/00-RELEASENOTES"
+      ],
+      "key_numbers": "256mb hard / 64mb soft / 60s; 1MB Redis backlog vs 10MB Valkey; ~51s at 5 MB/s; Valkey 8.0 Aug 2024, Redis 8.0 2025; Valkey 8.0.14 Dec 2026",
+      "lesson": "Moving the buffer from primary to replica protects the primary but doesn't remove the buffer; someone always holds the writes during a snapshot",
+      "filename": "2026-12-18-redis-full-sync-loop-rdb-channel-replica-buffer.md"
     }
   ]
 }

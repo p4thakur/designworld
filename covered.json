@@ -203,6 +203,7 @@
     "otel-tail-sampling-loadbalancing-ring-reshuffle",
     "ext4-delalloc-auto-da-alloc-rename-heuristic",
     "elasticsearch-mapping-types-removal-bad-analogy",
-    "aws-route53-shuffle-sharding-max-overlap-two"
+    "aws-route53-shuffle-sharding-max-overlap-two",
+    "redis-full-sync-loop-rdb-channel-replica-buffer"
   ]
 }
