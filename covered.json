@@ -204,6 +204,7 @@
     "ext4-delalloc-auto-da-alloc-rename-heuristic",
     "elasticsearch-mapping-types-removal-bad-analogy",
     "aws-route53-shuffle-sharding-max-overlap-two",
-    "redis-full-sync-loop-rdb-channel-replica-buffer"
+    "redis-full-sync-loop-rdb-channel-replica-buffer",
+    "mongodb-8-thp-enabled-tcmalloc-max-ptes-none"
   ]
 }

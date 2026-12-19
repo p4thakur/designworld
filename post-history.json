@@ -2665,6 +2665,29 @@
       "key_numbers": "256mb hard / 64mb soft / 60s; 1MB Redis backlog vs 10MB Valkey; ~51s at 5 MB/s; Valkey 8.0 Aug 2024, Redis 8.0 2025; Valkey 8.0.14 Dec 2026",
       "lesson": "Moving the buffer from primary to replica protects the primary but doesn't remove the buffer; someone always holds the writes during a snapshot",
       "filename": "2026-12-18-redis-full-sync-loop-rdb-channel-replica-buffer.md"
+    },
+    {
+      "date": "2026-12-19",
+      "company": "MongoDB / Linux / Google TCMalloc",
+      "topic": "MongoDB 8.0 flips THP advice from disable to enable because the upgraded TCMalloc (per-CPU caches, hugepage-aware Temeraire page heap) keeps 2MB pages intact; the flip only holds with the full service file (always, defer+madvise, max_ptes_none 0 vs kernel 511, overcommit 1) = TCMalloc's Feb 2020 test config. glibc rseq registration silently forces legacy per-thread caches. Redis opts out per-process via prctl(PR_SET_THP_DISABLE) despite MongoDB docs saying THP is system-level only.",
+      "category": "performance",
+      "post_type": "contrarian",
+      "opening_style": "the_decision",
+      "hook": "MongoDB 8.0 reversed one of the most copy-pasted lines in database ops. It now tells you to turn Transparent Huge Pages back on.",
+      "sources": [
+        "https://raw.githubusercontent.com/mongodb/docs/master/source/administration/tcmalloc-performance.txt",
+        "https://raw.githubusercontent.com/mongodb/docs/master/source/includes/steps-enable-thp-systemd.rst",
+        "https://raw.githubusercontent.com/mongodb/docs/master/source/tutorial/disable-transparent-huge-pages.txt",
+        "https://raw.githubusercontent.com/google/tcmalloc/master/docs/tuning.md",
+        "https://raw.githubusercontent.com/google/tcmalloc/master/docs/temeraire.md",
+        "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/mm/transhuge.rst",
+        "https://raw.githubusercontent.com/torvalds/linux/v6.12/mm/khugepaged.c",
+        "https://raw.githubusercontent.com/redis/redis/unstable/redis.conf",
+        "https://raw.githubusercontent.com/redis/redis/unstable/src/syscheck.c"
+      ],
+      "key_numbers": "2MB = 512 x 4KB; max_ptes_none default 511 -> 0; TCMalloc config as of Feb 2020; Linux 4.18+ for per-CPU caches; MongoDB 7.0 disable vs 8.0 enable",
+      "lesson": "The THP problem was allocators breaking huge pages and permissive khugepaged defaults, not huge pages; 'enable THP' only works with the companion settings",
+      "filename": "2026-12-19-mongodb-8-thp-enabled-tcmalloc-max-ptes-none.md"
     }
   ]
 }
