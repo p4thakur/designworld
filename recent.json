@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Kubernetes kube-proxy (iptables, IPVS, nftables)",
+      "category": "infrastructure",
+      "post_type": "confessional",
+      "opening_style": "cold_fact"
+    },
+    {
       "company": "MongoDB 8.0 / Linux THP (TCMalloc, max_ptes_none)",
       "category": "performance",
       "post_type": "contrarian",
@@ -11,12 +17,6 @@
       "category": "caching",
       "post_type": "narrative",
       "opening_style": "mid_scene"
-    },
-    {
-      "company": "AWS Route 53 (shuffle sharding, Infima)",
-      "category": "availability",
-      "post_type": "structured",
-      "opening_style": "specific_number"
     }
   ]
 }

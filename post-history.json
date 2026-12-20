@@ -2688,6 +2688,25 @@
       "key_numbers": "2MB = 512 x 4KB; max_ptes_none default 511 -> 0; TCMalloc config as of Feb 2020; Linux 4.18+ for per-CPU caches; MongoDB 7.0 disable vs 8.0 enable",
       "lesson": "The THP problem was allocators breaking huge pages and permissive khugepaged defaults, not huge pages; 'enable THP' only works with the companion settings",
       "filename": "2026-12-19-mongodb-8-thp-enabled-tcmalloc-max-ptes-none.md"
+    },
+    {
+      "date": "2026-12-20",
+      "company": "Kubernetes SIG Network / kube-proxy",
+      "topic": "kube-proxy iptables mode: one KUBE-SERVICES rule per Service IP:port (O(n) first packet, chain-position dependent), no incremental API (lock, download, edit, re-upload); KEP-3453 cut 5,000-node p50 sync ~27s->13s but tests kept minSyncPeriod 10s; IPVS (2017) never default (still iptables, kube-ipvs0 holds every Service IP, per-node schedulers can't share state, KEP links 'The Fox and the Grapes'); nftables GA 1.33 = one rule + verdict map, 30,000 Services nftables p99 < iptables p01; IPVS deprecated 1.35; iptables still default.",
+      "category": "infrastructure",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "Kubernetes' own design doc for kube-proxy says it plainly: iptables \"is the bottleneck in kube-proxy performance, and it always will be until we stop using it.\"",
+      "sources": [
+        "https://raw.githubusercontent.com/kubernetes/website/main/content/en/blog/_posts/2025/nftables-kube-proxy/index.md",
+        "https://raw.githubusercontent.com/kubernetes/enhancements/master/keps/sig-network/3866-nftables-proxy/README.md",
+        "https://raw.githubusercontent.com/kubernetes/enhancements/master/keps/sig-network/3453-minimize-iptables-restore/README.md",
+        "https://raw.githubusercontent.com/kubernetes/enhancements/master/keps/sig-network/5495-deprecate-ipvs-mode-in-kube-proxy/README.md",
+        "https://raw.githubusercontent.com/kubernetes/enhancements/master/keps/sig-network/5343-nftables-to-default/README.md"
+      ],
+      "file": "posts/infrastructure/2026-12-20-kube-proxy-iptables-to-nftables-verdict-map.md",
+      "diagram": "posts/infrastructure/2026-12-20-kube-proxy-iptables-to-nftables-verdict-map.excalidraw",
+      "char_count": 2228
     }
   ]
 }
