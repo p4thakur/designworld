@@ -2707,6 +2707,27 @@
       "file": "posts/infrastructure/2026-12-20-kube-proxy-iptables-to-nftables-verdict-map.md",
       "diagram": "posts/infrastructure/2026-12-20-kube-proxy-iptables-to-nftables-verdict-map.excalidraw",
       "char_count": 2228
+    },
+    {
+      "date": "2026-12-21",
+      "company": "Apache Kafka (share groups, KIP-932)",
+      "topic": "Share groups: more consumers than partitions; 30s acquisition lock, delivery limit 5 then archive/DLQ; window [SPSO, end offset] with per-batch state in a skip-list, split per offset only when acks diverge; __share_group_state snapshot every 500 updates; max.record.locks 2,000 = endOffset - startOffset + 1 (window width, not lock count); start offset only advances over terminal prefix, so one poison record pins the head 5 x 30s = 150s and caps the partition at ~13 records/s.",
+      "category": "messaging",
+      "post_type": "structured",
+      "opening_style": "shared_pain_point",
+      "hook": "Every Kafka team hits the same wall: a consumer group can't use more consumers than the topic has partitions.",
+      "sources": [
+        "https://raw.githubusercontent.com/apache/kafka/trunk/docs/design/design.md",
+        "https://raw.githubusercontent.com/apache/kafka/trunk/docs/getting-started/upgrade.md",
+        "https://raw.githubusercontent.com/apache/kafka/trunk/group-coordinator/src/main/java/org/apache/kafka/coordinator/group/modern/share/ShareGroupConfig.java",
+        "https://raw.githubusercontent.com/apache/kafka/trunk/core/src/main/java/kafka/server/share/SharePartition.java",
+        "https://raw.githubusercontent.com/apache/kafka/trunk/server/src/main/java/org/apache/kafka/server/share/fetch/InFlightBatch.java",
+        "https://raw.githubusercontent.com/apache/kafka/trunk/server/src/main/java/org/apache/kafka/server/share/fetch/InFlightState.java",
+        "https://raw.githubusercontent.com/apache/kafka/trunk/share-coordinator/src/main/java/org/apache/kafka/coordinator/share/ShareCoordinatorConfig.java"
+      ],
+      "file": "posts/messaging/2026-12-21-kafka-share-groups-in-flight-window-head-pin.md",
+      "diagram": "posts/messaging/2026-12-21-kafka-share-groups-in-flight-window-head-pin.excalidraw",
+      "char_count": 2437
     }
   ]
 }

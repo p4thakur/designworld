@@ -206,6 +206,7 @@
     "aws-route53-shuffle-sharding-max-overlap-two",
     "redis-full-sync-loop-rdb-channel-replica-buffer",
     "mongodb-8-thp-enabled-tcmalloc-max-ptes-none",
-    "kube-proxy-iptables-to-nftables-verdict-map"
+    "kube-proxy-iptables-to-nftables-verdict-map",
+    "kafka-share-groups-in-flight-window-head-pin"
   ]
 }

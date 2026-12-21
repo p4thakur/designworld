@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Apache Kafka (share groups, KIP-932)",
+      "category": "messaging",
+      "post_type": "structured",
+      "opening_style": "shared_pain_point"
+    },
+    {
       "company": "Kubernetes kube-proxy (iptables, IPVS, nftables)",
       "category": "infrastructure",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "performance",
       "post_type": "contrarian",
       "opening_style": "the_decision"
-    },
-    {
-      "company": "Redis / Valkey (full-sync replication, rdb channel)",
-      "category": "caching",
-      "post_type": "narrative",
-      "opening_style": "mid_scene"
     }
   ]
 }
