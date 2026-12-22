@@ -207,6 +207,7 @@
     "redis-full-sync-loop-rdb-channel-replica-buffer",
     "mongodb-8-thp-enabled-tcmalloc-max-ptes-none",
     "kube-proxy-iptables-to-nftables-verdict-map",
-    "kafka-share-groups-in-flight-window-head-pin"
+    "kafka-share-groups-in-flight-window-head-pin",
+    "go-http2-ping-on-cancel-grpc-too-many-pings"
   ]
 }
