@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "PostgreSQL (asynchronous I/O, io_method)",
+      "category": "databases",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption"
+    },
+    {
       "company": "Go x/net/http2 and gRPC (ping-strike enforcement)",
       "category": "microservices",
       "post_type": "narrative",
@@ -11,12 +17,6 @@
       "category": "messaging",
       "post_type": "structured",
       "opening_style": "shared_pain_point"
-    },
-    {
-      "company": "Kubernetes kube-proxy (iptables, IPVS, nftables)",
-      "category": "infrastructure",
-      "post_type": "confessional",
-      "opening_style": "cold_fact"
     }
   ]
 }

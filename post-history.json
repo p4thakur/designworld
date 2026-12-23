@@ -2754,6 +2754,34 @@
       "file": "posts/microservices/2026-12-22-go-http2-ping-on-cancel-grpc-too-many-pings.md",
       "diagram": "posts/microservices/2026-12-22-go-http2-ping-on-cancel-grpc-too-many-pings.excalidraw",
       "char_count": 2413
+    },
+    {
+      "date": "2026-12-23",
+      "company": "PostgreSQL (asynchronous I/O, io_method)",
+      "topic": "Postgres 18 AIO defaults to io_method=worker, not io_uring: io_uring needs liburing, one ring/fd per possible process created in postmaster, blocked by Docker 25 / containerd 2.0 seccomp; with buffered I/O io_uring copies page cache in the issuing process while workers parallelize the copy. PG 19 forces IOSQE_ASYNC for buffered reads (>4 in flight or >=4 blocks) and autoscales workers 2-8; worker remains default.",
+      "category": "databases",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption",
+      "hook": "Postgres finally got async I/O in version 18. You would expect io_uring to be the default. It isn't, and the source code makes a good case that it shouldn't be.",
+      "sources": [
+        "https://raw.githubusercontent.com/postgres/postgres/REL_18_STABLE/doc/src/sgml/config.sgml",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_18_STABLE/src/backend/utils/misc/postgresql.conf.sample",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_18_STABLE/doc/src/sgml/release-18.sgml",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_18_STABLE/src/backend/storage/aio/method_worker.c",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_18_STABLE/src/backend/storage/aio/method_io_uring.c",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_18_STABLE/src/backend/storage/aio/README.md",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_19_STABLE/doc/src/sgml/config.sgml",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_19_STABLE/src/backend/storage/aio/method_io_uring.c",
+        "https://raw.githubusercontent.com/postgres/postgres/REL_19_STABLE/doc/src/sgml/release-19.sgml",
+        "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/sysctl/kernel.rst",
+        "https://raw.githubusercontent.com/moby/moby/v24.0.9/profiles/seccomp/default.json",
+        "https://raw.githubusercontent.com/moby/moby/v25.0.0/profiles/seccomp/default.json",
+        "https://raw.githubusercontent.com/containerd/containerd/v1.7.27/contrib/seccomp/seccomp_default.go",
+        "https://raw.githubusercontent.com/containerd/containerd/v2.0.0/contrib/seccomp/seccomp_default.go"
+      ],
+      "file": "posts/database/2026-12-23-postgres-18-aio-worker-default-over-io-uring.md",
+      "diagram": "posts/database/2026-12-23-postgres-18-aio-worker-default-over-io-uring.excalidraw",
+      "char_count": 2327
     }
   ]
 }

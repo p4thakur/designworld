@@ -208,6 +208,7 @@
     "mongodb-8-thp-enabled-tcmalloc-max-ptes-none",
     "kube-proxy-iptables-to-nftables-verdict-map",
     "kafka-share-groups-in-flight-window-head-pin",
-    "go-http2-ping-on-cancel-grpc-too-many-pings"
+    "go-http2-ping-on-cancel-grpc-too-many-pings",
+    "postgres-18-aio-worker-default-over-io-uring"
   ]
 }
