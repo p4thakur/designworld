@@ -2782,6 +2782,31 @@
       "file": "posts/database/2026-12-23-postgres-18-aio-worker-default-over-io-uring.md",
       "diagram": "posts/database/2026-12-23-postgres-18-aio-worker-default-over-io-uring.excalidraw",
       "char_count": 2327
+    },
+    {
+      "date": "2026-12-24",
+      "company": "OpenJDK (java.util.HashMap, hash flooding)",
+      "topic": "After oCERT-2011-003 Java couldn't change String.hashCode (specified in Javadoc). 7u6 added seeded murmur3 alt hashing (hash32 field on every String) with default threshold Integer.MAX_VALUE, i.e. off, yet 7u6-7u25 every HashMap constructor eagerly called nextInt() on one static java.util.Random (CAS on one AtomicLong). 7u40 made the seed lazy (ThreadLocalRandom). JDK 8 / JEP 180 removed it and treeifies bins at 8 (table >= 64); only Comparable keys benefit. JDK 21 repro: 65,536 colliding Strings 31 ms vs non-Comparable wrapper 73 s.",
+      "category": "stability",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "In Java, \"Aa\" and \"BB\" have the same hashCode: 2112. Chain those two blocks together and you get 2^n different strings that all land in one HashMap bucket.",
+      "sources": [
+        "https://raw.githubusercontent.com/openjdk/jdk7u/jdk7u6-b24/jdk/src/share/classes/java/util/HashMap.java",
+        "https://raw.githubusercontent.com/openjdk/jdk7u/jdk7u6-b24/jdk/src/share/classes/sun/misc/Hashing.java",
+        "https://raw.githubusercontent.com/openjdk/jdk7u/jdk7u6-b24/jdk/src/share/classes/java/util/Random.java",
+        "https://raw.githubusercontent.com/openjdk/jdk7u/jdk7u25-b30/jdk/src/share/classes/java/util/HashMap.java",
+        "https://raw.githubusercontent.com/openjdk/jdk7u/jdk7u40-b43/jdk/src/share/classes/java/util/HashMap.java",
+        "https://raw.githubusercontent.com/openjdk/jdk7u/jdk7u40-b43/jdk/src/share/classes/sun/misc/Hashing.java",
+        "https://raw.githubusercontent.com/openjdk/jdk7u/master/jdk/src/share/classes/java/lang/String.java",
+        "https://raw.githubusercontent.com/openjdk/jdk8u/jdk8-b132/jdk/src/share/classes/java/util/HashMap.java",
+        "https://raw.githubusercontent.com/openjdk/jdk8u/jdk8-b132/jdk/src/share/classes/java/lang/String.java",
+        "https://openjdk.org/jeps/180",
+        "https://openwall.com/lists/oss-security/2011/12/29/4"
+      ],
+      "file": "posts/stability/2026-12-24-java-hashmap-hash-flooding-althashing-to-tree-bins.md",
+      "diagram": "posts/stability/2026-12-24-java-hashmap-hash-flooding-althashing-to-tree-bins.excalidraw",
+      "char_count": 2196
     }
   ]
 }

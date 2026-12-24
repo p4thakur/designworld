@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "OpenJDK (java.util.HashMap, hash flooding)",
+      "category": "stability",
+      "post_type": "confessional",
+      "opening_style": "cold_fact"
+    },
+    {
       "company": "PostgreSQL (asynchronous I/O, io_method)",
       "category": "databases",
       "post_type": "contrarian",
@@ -11,12 +17,6 @@
       "category": "microservices",
       "post_type": "narrative",
       "opening_style": "number_that_doesnt_add_up"
-    },
-    {
-      "company": "Apache Kafka (share groups, KIP-932)",
-      "category": "messaging",
-      "post_type": "structured",
-      "opening_style": "shared_pain_point"
     }
   ]
 }
