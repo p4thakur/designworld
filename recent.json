@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Socket.IO / Engine.IO (heartbeat, browser timer throttling)",
+      "category": "real-time systems",
+      "post_type": "structured",
+      "opening_style": "the_decision"
+    },
+    {
       "company": "OpenJDK (java.util.HashMap, hash flooding)",
       "category": "stability",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "databases",
       "post_type": "contrarian",
       "opening_style": "challenge_assumption"
-    },
-    {
-      "company": "Go x/net/http2 and gRPC (ping-strike enforcement)",
-      "category": "microservices",
-      "post_type": "narrative",
-      "opening_style": "number_that_doesnt_add_up"
     }
   ]
 }

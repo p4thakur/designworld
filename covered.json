@@ -210,6 +210,7 @@
     "kafka-share-groups-in-flight-window-head-pin",
     "go-http2-ping-on-cancel-grpc-too-many-pings",
     "postgres-18-aio-worker-default-over-io-uring",
-    "java-hashmap-hash-flooding-althashing-to-tree-bins"
+    "java-hashmap-hash-flooding-althashing-to-tree-bins",
+    "socketio-heartbeat-reversal-throttled-client-timer"
   ]
 }

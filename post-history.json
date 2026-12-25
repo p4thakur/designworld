@@ -2807,6 +2807,29 @@
       "file": "posts/stability/2026-12-24-java-hashmap-hash-flooding-althashing-to-tree-bins.md",
       "diagram": "posts/stability/2026-12-24-java-hashmap-hash-flooding-althashing-to-tree-bins.excalidraw",
       "char_count": 2196
+    },
+    {
+      "date": "2026-12-25",
+      "company": "Socket.IO / Engine.IO (heartbeat, browser timer throttling)",
+      "topic": "Socket.IO v2 clients sent the heartbeat on setTimeout; background-tab throttling made it late (Engine.IO 3.2.0 had cut pingTimeout 60 s -> 5 s). Protocol v4 (Socket.IO v3+, Feb 2020) reversed it so the server pings, breaking v2 clients. pingTimeout default 5,000 -> 20,000 ms (engine.io 5.0.0 / 3.6.0). The client still arms setTimeout(pingInterval + pingTimeout) = 45 s, late on suspended laptops / locked phones, so emit() wrote into dead connections until engine.io-client 6.6.1 / socket.io-client 4.8.0 (Sept 2024) checked Date.now() against a stored deadline on every emit (buffer, reconnect, resend). 6.6.9 (Dec 2026) clamps the delay to 2,147,483,647 ms. Repro: 4.7.5 lost the message after 9.5 s of connected=true; 4.8.0 delivered it ~0.1 s later.",
+      "category": "real-time systems",
+      "post_type": "structured",
+      "opening_style": "the_decision",
+      "hook": "Socket.IO looked at years of mystery disconnects and made a protocol-breaking call: stop letting the browser send the heartbeat.",
+      "sources": [
+        "https://raw.githubusercontent.com/socketio/engine.io-protocol/main/README.md",
+        "https://raw.githubusercontent.com/socketio/socket.io/main/packages/engine.io-client/CHANGELOG.md",
+        "https://raw.githubusercontent.com/socketio/socket.io/main/packages/engine.io-client/lib/socket.ts",
+        "https://raw.githubusercontent.com/socketio/socket.io/main/packages/socket.io-client/lib/socket.ts",
+        "https://raw.githubusercontent.com/socketio/socket.io/main/packages/engine.io/CHANGELOG.md",
+        "https://raw.githubusercontent.com/socketio/socket.io/main/packages/engine.io/lib/socket.ts",
+        "https://raw.githubusercontent.com/socketio/socket.io/main/packages/socket.io/CHANGELOG.md",
+        "https://raw.githubusercontent.com/socketio/socket.io-website/main/docs/categories/01-Documentation/troubleshooting.md",
+        "https://developer.chrome.com/blog/timer-throttling-in-chrome-88/"
+      ],
+      "file": "posts/real-time/2026-12-25-socketio-heartbeat-reversal-throttled-client-timer.md",
+      "diagram": "posts/real-time/2026-12-25-socketio-heartbeat-reversal-throttled-client-timer.excalidraw",
+      "char_count": 2348
     }
   ]
 }
