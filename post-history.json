@@ -2830,6 +2830,30 @@
       "file": "posts/real-time/2026-12-25-socketio-heartbeat-reversal-throttled-client-timer.md",
       "diagram": "posts/real-time/2026-12-25-socketio-heartbeat-reversal-throttled-client-timer.excalidraw",
       "char_count": 2348
+    },
+    {
+      "date": "2026-12-26",
+      "company": "OpenJDK HotSpot (C2 counted loops, safepoints, GC ergonomics)",
+      "topic": "HotSpot C2 treats an int-indexed loop with a known bound as a counted loop and, when LoopStripMiningIter == 0, removes its safepoint poll (loopnode.cpp: \"Indicate we do not need a safepoint here\"). A thread inside a long counted loop delays every stop-the-world operation, since all other threads are already parked (time-to-safepoint). JDK 10 (JDK-8186027, Nov 2017) added loop strip mining: an inner loop of LoopStripMiningIter iterations with no poll inside an outer loop that polls. UseCountedLoopSafepoints defaults to false in c2_globals.hpp; only G1, ZGC and Shenandoah set it to true with LoopStripMiningIter=1000. Serial and Parallel leave it off. Through JDK 26, ergonomics picks Serial when the machine is not server class (<2 active CPUs or < 2 GB - 256 MB RAM), so a 1-CPU container silently loses strip mining. JDK 27 (JEP 523, commit May 2026) makes G1 the default in all environments. JDK 8 has UseCountedLoopSafepoints but no strip mining. Local repro on JDK 21: Serial young GC 1.96 ms but 1.70 s to reach the safepoint, 1,704 ms worst gap for a 1 ms ticker; G1 0.13 ms to safepoint, 5 ms worst gap.",
+      "category": "performance",
+      "post_type": "narrative",
+      "opening_style": "specific_number_doesnt_add_up",
+      "hook": "The GC log said the pause took 2 milliseconds. The thread stuck behind it waited 1.7 seconds. Both numbers were true.",
+      "sources": [
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/hotspot/share/opto/c2_globals.hpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/hotspot/share/opto/loopnode.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/hotspot/share/gc/g1/g1Arguments.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/hotspot/share/gc/z/zArguments.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/hotspot/share/gc/shenandoah/shenandoahArguments.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/hotspot/share/gc/shared/gcConfig.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/hotspot/share/runtime/os.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-27-ga/src/hotspot/share/gc/shared/gcConfig.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk/jdk-10%2B46/src/hotspot/share/gc/g1/g1Arguments.cpp",
+        "https://raw.githubusercontent.com/openjdk/jdk8u/master/hotspot/src/share/vm/opto/c2_globals.hpp"
+      ],
+      "file": "posts/performance/2026-12-26-hotspot-counted-loop-safepoint-strip-mining-serial-gc.md",
+      "diagram": "posts/performance/2026-12-26-hotspot-counted-loop-safepoint-strip-mining-serial-gc.excalidraw",
+      "char_count": 2332
     }
   ]
 }

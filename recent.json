@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "OpenJDK HotSpot (C2 counted loops, safepoints, GC ergonomics)",
+      "category": "performance",
+      "post_type": "narrative",
+      "opening_style": "specific_number_doesnt_add_up"
+    },
+    {
       "company": "Socket.IO / Engine.IO (heartbeat, browser timer throttling)",
       "category": "real-time systems",
       "post_type": "structured",
@@ -11,12 +17,6 @@
       "category": "stability",
       "post_type": "confessional",
       "opening_style": "cold_fact"
-    },
-    {
-      "company": "PostgreSQL (asynchronous I/O, io_method)",
-      "category": "databases",
-      "post_type": "contrarian",
-      "opening_style": "challenge_assumption"
     }
   ]
 }
