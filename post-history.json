@@ -2854,6 +2854,29 @@
       "file": "posts/performance/2026-12-26-hotspot-counted-loop-safepoint-strip-mining-serial-gc.md",
       "diagram": "posts/performance/2026-12-26-hotspot-counted-loop-safepoint-strip-mining-serial-gc.excalidraw",
       "char_count": 2332
+    },
+    {
+      "date": "2026-12-27",
+      "company": "Otter (Go cache) and Caffeine (S3-FIFO vs adaptive W-TinyLFU)",
+      "topic": "Otter v1 (1.0.0, Jan 2024) used S3-FIFO; Otter v2 (2.0.0, June 2025) replaced it with adaptive W-TinyLFU \"enabling Otter to achieve one of the highest hit rates across all workloads\". On Zipf both beat LRU (67% vs 60%). On a synthetic read-after-write trace (every key written once, read once 1,000-4,000 new keys later, 10,000-entry cache) LRU and S3-FIFO hit 50% (the maximum) while Otter v2 and Caffeine 3.2.3 hit ~1%. Mechanism: W-TinyLFU's window starts at 1% (PERCENT_MAIN = 0.99); window victims need a strictly higher sketch frequency than main's victim (ties reject; random admission only at frequency >= 6); the hill climber's initial step is negative (-6.25% of maximum) and it keeps its direction whenever hitRateChange >= 0, so a flat hit rate walks the window down (windowMaximum = 1 after the run). S3-FIFO survives because its \"10%\" small queue is not a cap: main is evicted only when it exceeds 90% (libCacheSim) / small is evicted only when small.cost >= maxCost/10 (Otter v1), and main fills only via ghost hits or keys hit twice in small, so small grows into the whole cache and acts as FIFO. On an alternating Zipf / read-after-write trace, LRU 54.8% beats S3-FIFO 33.7%, Otter v2 32.8-48.4%, Caffeine 32.6%.",
+      "category": "caching",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption",
+      "hook": "Every modern cache library tells the same story: LRU is the policy you outgrow. I built a workload where the two policies that replaced it scored 50% and 1%.",
+      "sources": [
+        "https://raw.githubusercontent.com/maypok86/otter/main/CHANGELOG.md",
+        "https://raw.githubusercontent.com/maypok86/otter/v1.2.4/README.md",
+        "https://raw.githubusercontent.com/cacheMon/libCacheSim/develop/libCacheSim/cache/eviction/S3FIFO.c",
+        "https://raw.githubusercontent.com/Thesys-lab/sosp23-s3fifo/main/README.md",
+        "https://raw.githubusercontent.com/ben-manes/caffeine/v3.2.3/caffeine/src/main/java/com/github/benmanes/caffeine/cache/BoundedLocalCache.java",
+        "https://raw.githubusercontent.com/maypok86/otter/main/docs/performance/hit-ratio.md",
+        "https://raw.githubusercontent.com/maypok86/otter/main/docs/performance/design.md",
+        "github.com/maypok86/otter@v1.2.4 (internal/s3fifo)",
+        "github.com/maypok86/otter/v2@v2.4.0 (policy.go)"
+      ],
+      "file": "posts/caching/2026-12-27-otter-s3fifo-to-wtinylfu-hill-climber-flat-trace.md",
+      "diagram": "posts/caching/2026-12-27-otter-s3fifo-to-wtinylfu-hill-climber-flat-trace.excalidraw",
+      "char_count": 2458
     }
   ]
 }

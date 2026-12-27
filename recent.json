@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Otter / Caffeine (S3-FIFO vs adaptive W-TinyLFU)",
+      "category": "caching",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption"
+    },
+    {
       "company": "OpenJDK HotSpot (C2 counted loops, safepoints, GC ergonomics)",
       "category": "performance",
       "post_type": "narrative",
@@ -11,12 +17,6 @@
       "category": "real-time systems",
       "post_type": "structured",
       "opening_style": "the_decision"
-    },
-    {
-      "company": "OpenJDK (java.util.HashMap, hash flooding)",
-      "category": "stability",
-      "post_type": "confessional",
-      "opening_style": "cold_fact"
     }
   ]
 }

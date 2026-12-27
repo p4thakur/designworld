@@ -212,6 +212,7 @@
     "postgres-18-aio-worker-default-over-io-uring",
     "java-hashmap-hash-flooding-althashing-to-tree-bins",
     "socketio-heartbeat-reversal-throttled-client-timer",
-    "hotspot-counted-loop-safepoint-strip-mining-serial-gc"
+    "hotspot-counted-loop-safepoint-strip-mining-serial-gc",
+    "otter-s3fifo-to-wtinylfu-hill-climber-flat-trace"
   ]
 }
