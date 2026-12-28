@@ -213,6 +213,7 @@
     "java-hashmap-hash-flooding-althashing-to-tree-bins",
     "socketio-heartbeat-reversal-throttled-client-timer",
     "hotspot-counted-loop-safepoint-strip-mining-serial-gc",
-    "otter-s3fifo-to-wtinylfu-hill-climber-flat-trace"
+    "otter-s3fifo-to-wtinylfu-hill-climber-flat-trace",
+    "ceph-filestore-to-bluestore-deferred-write-regression"
   ]
 }

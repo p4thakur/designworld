@@ -2877,6 +2877,29 @@
       "file": "posts/caching/2026-12-27-otter-s3fifo-to-wtinylfu-hill-climber-flat-trace.md",
       "diagram": "posts/caching/2026-12-27-otter-s3fifo-to-wtinylfu-hill-climber-flat-trace.excalidraw",
       "char_count": 2458
+    },
+    {
+      "date": "2026-12-28",
+      "company": "Ceph (FileStore to BlueStore, Pacific deferred-write regression)",
+      "topic": "FileStore stored RADOS objects as files on XFS; without btrfs checkpoints it required a write-ahead journal, so every write went to the journal and then to the file. Objects were hashed into nested directories that split at (filestore_split_multiple 2 \u00d7 |filestore_merge_threshold| 10 + rand() % filestore_split_rand_factor 20) \u00d7 16 = 320-624 objects; the random factor exists \"to avoid too many (expensive) Filestore splits occurring at once\". Luminous 12.2.0 (2017-08-01) made BlueStore (raw block device, RocksDB metadata) the default; Quincy deprecated FileStore; Reef 18.2.0 (2023-08-07) does not support it. BlueStore keeps a deliberate double write for small HDD writes (deferred writes via the RocksDB WAL, bluestore_prefer_deferred_size_hdd). Pacific 16.2.0 (2021-03-31) changed three HDD defaults to fix RGW small-object space amplification: min_alloc_size_hdd 64K -> 4K, max_blob_size_hdd 512K -> 64K, prefer_deferred_size_hdd 32K -> 64K. _do_write_big caps blobs at max_bsize and _do_alloc_write deferred when l->length() <= prefer_deferred_size, so every HDD write was deferred. 16.2.6 (2021-09-16, pr#42773) changed it to < and added a has_chunk2defer check on allocated extent size.",
+      "category": "storage",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "Until August 2017, Ceph stored every object as a file on a local filesystem. On XFS, every write was written twice.",
+      "sources": [
+        "https://raw.githubusercontent.com/ceph/ceph/v17.2.0/src/os/filestore/FileStore.cc",
+        "https://raw.githubusercontent.com/ceph/ceph/v17.2.0/src/os/filestore/HashIndex.cc",
+        "https://raw.githubusercontent.com/ceph/ceph/v17.2.0/doc/rados/configuration/filestore-config-ref.rst",
+        "https://raw.githubusercontent.com/ceph/ceph/v16.2.0/src/common/options.cc",
+        "https://raw.githubusercontent.com/ceph/ceph/v16.2.0/src/os/bluestore/BlueStore.cc",
+        "https://raw.githubusercontent.com/ceph/ceph/v16.2.6/src/os/bluestore/BlueStore.cc",
+        "https://raw.githubusercontent.com/ceph/ceph/main/doc/releases/pacific.rst",
+        "https://raw.githubusercontent.com/ceph/ceph/main/doc/rados/configuration/bluestore-config-ref.rst",
+        "https://raw.githubusercontent.com/ceph/ceph/main/doc/releases/releases.yml"
+      ],
+      "file": "posts/storage/2026-12-28-ceph-filestore-to-bluestore-deferred-write-regression.md",
+      "diagram": "posts/storage/2026-12-28-ceph-filestore-to-bluestore-deferred-write-regression.excalidraw",
+      "char_count": 2213
     }
   ]
 }

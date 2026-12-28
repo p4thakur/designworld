@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Ceph (FileStore to BlueStore, deferred writes)",
+      "category": "storage",
+      "post_type": "confessional",
+      "opening_style": "cold_fact"
+    },
+    {
       "company": "Otter / Caffeine (S3-FIFO vs adaptive W-TinyLFU)",
       "category": "caching",
       "post_type": "contrarian",
@@ -11,12 +17,6 @@
       "category": "performance",
       "post_type": "narrative",
       "opening_style": "specific_number_doesnt_add_up"
-    },
-    {
-      "company": "Socket.IO / Engine.IO (heartbeat, browser timer throttling)",
-      "category": "real-time systems",
-      "post_type": "structured",
-      "opening_style": "the_decision"
     }
   ]
 }
