@@ -2900,6 +2900,31 @@
       "file": "posts/storage/2026-12-28-ceph-filestore-to-bluestore-deferred-write-regression.md",
       "diagram": "posts/storage/2026-12-28-ceph-filestore-to-bluestore-deferred-write-regression.excalidraw",
       "char_count": 2213
+    },
+    {
+      "date": "2026-12-29",
+      "company": "Elasticsearch / Lucene (default shards 5 -> 1, per-shard BM25 statistics)",
+      "topic": "BM25 idf = log(1 + (N - n + 0.5)/(n + 0.5)) uses per-shard docCount and docFreq by default, so with ES's pre-7.0 default of 5 primary shards (murmur3(_id) routing) small indices, custom routing and multi-index queries score identical documents differently. Lucene term statistics still count deleted docs until a merge, so primary and replica copies diverge. Fixes: preference string (same copies per user), dfs_query_then_fetch (extra round trip, global stats), and 7.0's default number_of_shards 1 (PR #30539). 7.0 also auto-sets number_of_routing_shards to the largest numShards x 2^x <= 1024 (PR #27451) so a 1-shard index can be _split later; 6.x logged a deprecation warning when no shard count was given. Lucene 9.12 repro: same doc 0.86 vs 2.98 across two shards; 1 shard 1.21 for both; primary merged 2.24 vs replica unmerged 0.86 with the same 811 live docs.",
+      "category": "search",
+      "post_type": "structured",
+      "opening_style": "mid_scene",
+      "hook": "Same query, run twice in a row, nothing indexed in between. The results come back in a different order.",
+      "sources": [
+        "https://raw.githubusercontent.com/apache/lucene/main/lucene/core/src/java/org/apache/lucene/search/similarities/BM25Similarity.java",
+        "https://raw.githubusercontent.com/apache/lucene/main/lucene/core/src/java/org/apache/lucene/index/TermsEnum.java",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/7.17/docs/reference/how-to/recipes/scoring.asciidoc",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/7.17/docs/reference/migration/migrate_7_0/indices.asciidoc",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/7.17/docs/reference/release-notes/7.0.asciidoc",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/v6.8.0/server/src/main/java/org/elasticsearch/cluster/metadata/IndexMetaData.java",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/v7.0.0/server/src/main/java/org/elasticsearch/cluster/metadata/IndexMetaData.java",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/v6.8.0/server/src/main/java/org/elasticsearch/cluster/metadata/MetaDataCreateIndexService.java",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/7.17/server/src/main/java/org/elasticsearch/cluster/metadata/MetadataCreateIndexService.java",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/7.17/docs/reference/indices/split-index.asciidoc",
+        "https://raw.githubusercontent.com/elastic/elasticsearch/7.17/server/src/main/java/org/elasticsearch/cluster/routing/IndexRouting.java"
+      ],
+      "file": "posts/search/2026-12-29-elasticsearch-default-shards-five-to-one-per-shard-idf.md",
+      "diagram": "posts/search/2026-12-29-elasticsearch-default-shards-five-to-one-per-shard-idf.excalidraw",
+      "char_count": 2540
     }
   ]
 }

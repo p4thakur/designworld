@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Elasticsearch / Lucene (default shards 5 to 1, per-shard BM25 stats)",
+      "category": "search",
+      "post_type": "structured",
+      "opening_style": "mid_scene"
+    },
+    {
       "company": "Ceph (FileStore to BlueStore, deferred writes)",
       "category": "storage",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "caching",
       "post_type": "contrarian",
       "opening_style": "challenge_assumption"
-    },
-    {
-      "company": "OpenJDK HotSpot (C2 counted loops, safepoints, GC ergonomics)",
-      "category": "performance",
-      "post_type": "narrative",
-      "opening_style": "specific_number_doesnt_add_up"
     }
   ]
 }
