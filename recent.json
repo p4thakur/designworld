@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Node.js (headersTimeout vs keepAliveTimeout behind AWS ALB)",
+      "category": "availability",
+      "post_type": "narrative",
+      "opening_style": "specific_number_doesnt_add_up"
+    },
+    {
       "company": "Elasticsearch / Lucene (default shards 5 to 1, per-shard BM25 stats)",
       "category": "search",
       "post_type": "structured",
@@ -11,12 +17,6 @@
       "category": "storage",
       "post_type": "confessional",
       "opening_style": "cold_fact"
-    },
-    {
-      "company": "Otter / Caffeine (S3-FIFO vs adaptive W-TinyLFU)",
-      "category": "caching",
-      "post_type": "contrarian",
-      "opening_style": "challenge_assumption"
     }
   ]
 }

@@ -2925,6 +2925,29 @@
       "file": "posts/search/2026-12-29-elasticsearch-default-shards-five-to-one-per-shard-idf.md",
       "diagram": "posts/search/2026-12-29-elasticsearch-default-shards-five-to-one-per-shard-idf.excalidraw",
       "char_count": 2540
+    },
+    {
+      "date": "2026-12-30",
+      "company": "Node.js (http server keepAliveTimeout vs headersTimeout, behind AWS ALB)",
+      "topic": "AWS ALB holds idle target connections 60 s by default and recommends the app's idle timeout be larger; Node's server.keepAliveTimeout defaults to 5 s, so teams set 65 s. Node 10.14.0 (2018-11-27, CVE-2018-12122) added server.headersTimeout = 40 s, but parsingHeadersStart was only set at connection start and zeroed after headers, so later keep-alive requests had no limit. 10.15.2 (2019-02-28, CVE-2019-5737) added resetHeadersTimeoutOnReqEnd, restarting the clock when each request ends, so idle keep-alive time counted toward headersTimeout. The check runs in onParserExecute when data arrives (\"destroyed on the next received chunk\"), and only if headers are still incomplete after that read, so only requests split across reads die. Issue #27363 (2019-04-23, 10.15.2/10.15.3 behind ALB): workaround headersTimeout > keepAliveTimeout; real fix #32329 \"fix incorrect headersTimeout measurement\" in 12.19.0 (2020-10-06). Node 19.0.0 (2022-10-18, #43522) made the global agent keepAlive: true, timeout 5000, honoring the server's Keep-Alive timeout hint with no margin; 22.9.0 / 20.18.0 (#54863) added 1 s buffers on both sides (server waits keepAliveTimeout + 1 s, client uses hint - 1 s); 22.19.0/22.20.0 made them configurable (keepAliveTimeoutBuffer, agentKeepAliveTimeoutBuffer).",
+      "category": "availability",
+      "post_type": "narrative",
+      "opening_style": "specific_number_doesnt_add_up",
+      "hook": "Teams set keepAliveTimeout to 65 seconds, exactly as AWS recommends. Node.js kept killing the connections at 40.",
+      "sources": [
+        "https://raw.githubusercontent.com/nodejs/node/v10.15.1/lib/_http_server.js",
+        "https://raw.githubusercontent.com/nodejs/node/v10.15.3/lib/_http_server.js",
+        "https://raw.githubusercontent.com/nodejs/node/v10.x/doc/changelogs/CHANGELOG_V10.md",
+        "https://github.com/nodejs/node/issues/27363",
+        "https://raw.githubusercontent.com/nodejs/node/main/doc/changelogs/CHANGELOG_V12.md",
+        "https://raw.githubusercontent.com/nodejs/node/main/doc/changelogs/CHANGELOG_V19.md",
+        "https://raw.githubusercontent.com/nodejs/node/v22.9.0/lib/_http_agent.js",
+        "https://raw.githubusercontent.com/nodejs/node/v24.x/lib/_http_outgoing.js",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html"
+      ],
+      "file": "posts/availability/2026-12-30-nodejs-headers-timeout-keepalive-alb-502.md",
+      "diagram": "posts/availability/2026-12-30-nodejs-headers-timeout-keepalive-alb-502.excalidraw",
+      "char_count": 2566
     }
   ]
 }
