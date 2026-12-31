@@ -2948,6 +2948,25 @@
       "file": "posts/availability/2026-12-30-nodejs-headers-timeout-keepalive-alb-502.md",
       "diagram": "posts/availability/2026-12-30-nodejs-headers-timeout-keepalive-alb-502.excalidraw",
       "char_count": 2566
+    },
+    {
+      "date": "2026-12-31",
+      "company": "Prometheus (rate()/increase() extrapolation vs the `anchored` and `smoothed` range-selector modifiers)",
+      "topic": "Prometheus docs say increase() \"is extrapolated to cover the full time range ... so that it is possible to get a non-integer result even if a counter increases only by integer increments.\" The raw alternative (last - first sample inside the window) undercounts, because in Prometheus 3 range selectors are left-open, so a [1m] window with 15 s scrapes holds 4 samples spanning 45 s (steady +4/min counter reads 3). extrapolatedRate() scales the observed delta to the window when the first/last samples are within 1.1x the average sample interval of the edges, otherwise extrapolates only half an interval (2.51.0, #13725), and never extrapolates below zero (durationToZero). Proposals named xrate / yrate / arate never reached consensus (design doc 0052). Prometheus 3.7.0 (2025-10-15) added `anchored` and `smoothed` behind --enable-feature=promql-extended-range-selectors (#16457); 3.16.0 (2026-11-04) made them stable and always-on (#19697). anchored uses the last sample before the range within the lookback delta (default 5 m) and returns integers on float counters; smoothed interpolates across both boundaries and needs a sample after the range, so docs require query_offset on rule groups. Reproduced on the v0.316.0 PromQL engine: after a 4-minute scrape gap on a 4/min counter, increase(c[1m]) = 1.5, anchored = 18, smoothed = 4; at \"now\" smoothed reads 3.667 then 3.333 on a steady 4.",
+      "category": "observability",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption",
+      "hook": "Everyone calls a fractional increase() a Prometheus bug. The integer everyone asked for is the number that lies worst.",
+      "sources": [
+        "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/querying/functions.md",
+        "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/querying/basics.md",
+        "https://raw.githubusercontent.com/prometheus/proposals/main/proposals/0052-extended-range-selectors-semantics.md",
+        "https://raw.githubusercontent.com/prometheus/prometheus/main/CHANGELOG.md",
+        "https://raw.githubusercontent.com/prometheus/prometheus/v2.51.0/promql/functions.go"
+      ],
+      "file": "posts/observability/2026-12-31-prometheus-increase-extrapolation-anchored-smoothed.md",
+      "diagram": "posts/observability/2026-12-31-prometheus-increase-extrapolation-anchored-smoothed.excalidraw",
+      "char_count": 2522
     }
   ]
 }

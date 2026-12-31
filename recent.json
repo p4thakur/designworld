@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "Prometheus (rate()/increase() extrapolation vs anchored/smoothed modifiers)",
+      "category": "observability",
+      "post_type": "contrarian",
+      "opening_style": "challenge_assumption"
+    },
+    {
       "company": "Node.js (headersTimeout vs keepAliveTimeout behind AWS ALB)",
       "category": "availability",
       "post_type": "narrative",
@@ -11,12 +17,6 @@
       "category": "search",
       "post_type": "structured",
       "opening_style": "mid_scene"
-    },
-    {
-      "company": "Ceph (FileStore to BlueStore, deferred writes)",
-      "category": "storage",
-      "post_type": "confessional",
-      "opening_style": "cold_fact"
     }
   ]
 }

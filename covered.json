@@ -216,6 +216,7 @@
     "otter-s3fifo-to-wtinylfu-hill-climber-flat-trace",
     "ceph-filestore-to-bluestore-deferred-write-regression",
     "elasticsearch-default-shards-five-to-one-per-shard-idf",
-    "nodejs-headers-timeout-keepalive-alb-502"
+    "nodejs-headers-timeout-keepalive-alb-502",
+    "prometheus-increase-extrapolation-anchored-smoothed"
   ]
 }
