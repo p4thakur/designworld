@@ -2967,6 +2967,26 @@
       "file": "posts/observability/2026-12-31-prometheus-increase-extrapolation-anchored-smoothed.md",
       "diagram": "posts/observability/2026-12-31-prometheus-increase-extrapolation-anchored-smoothed.excalidraw",
       "char_count": 2522
+    },
+    {
+      "date": "2027-01-01",
+      "company": "Linux kernel (tcp_tw_recycle removal and the nine-year per-host TCP timestamp offset compromise)",
+      "topic": "tcp_tw_recycle shortened TIME-WAIT to 3.5x RTO (tcp_minisocks.c `rto = (icsk_rto << 2) - (icsk_rto >> 1)`) and, to stay safe, remembered each peer IP's last TCP timestamp for TCP_PAWS_MSL = 60 s, dropping SYNs whose timestamp was more than TCP_PAWS_WINDOW = 1 behind (tcp_peer_is_proven, counter PAWSPassiveRejected). Broken behind NAT. Linux 4.10 (2017-02-19) randomized TS offsets per 4-tuple (95a22caee396, Florian Westphal, 2016-12-01) for privacy. 4396e46187ca (Soheil Hassas Yeganeh, 2017-03-15) removed tcp_tw_recycle in 4.12 (2017-07-02): \"broken for all types of connections\". Nine days later 28ee1b746f49 (Westphal, 2017-03-24, in 4.11, 2017-04-30) downgraded to per-host (saddr, daddr) offsets: \"too many devices (not under our control) use tcp_tw_recycle=1\". 165573e41f2f (Eric Dumazet, 2026-03-02, v7.0-rc3, 7.0 released 2026-04-12) reverted it after Zhouyan Deng reported an off-path source-port leak via a SYN cookie side channel: \"tcp_tw_recycle went away in 2017.\" Backported to stable 6.18.17+, and present in 6.12.120, 6.6.165, 6.1.195 tags. Replay on 6.18.44: three SYNs 50 ms apart from 127.0.0.1 to 127.0.0.1:9000 carried TSvals 2830075486, 2810322862, 4279163423; the 4.11 check drops the second (s32 delta 19,752,624 > 1).",
+      "slug": "linux-tcp-tw-recycle-ghost-per-host-timestamp-offsets",
+      "category": "infrastructure",
+      "post_type": "confessional",
+      "opening_style": "cold_fact",
+      "hook": "In March 2017, Linux deleted tcp_tw_recycle. Its ghost kept shaping Linux TCP timestamps for the next nine years.",
+      "sources": [
+        "https://github.com/torvalds/linux/commit/95a22caee396cef0bb2ca8fafdd82966a49367bb",
+        "https://github.com/torvalds/linux/commit/4396e46187ca5070219b81773c4e65088dac50cc",
+        "https://github.com/torvalds/linux/commit/28ee1b746f493b7c62347d714f58fbf4f70df4f0",
+        "https://github.com/torvalds/linux/commit/165573e41f2f66ef98940cf65f838b2cb575d9d1",
+        "https://raw.githubusercontent.com/torvalds/linux/v4.11/net/ipv4/tcp_metrics.c"
+      ],
+      "file": "posts/infrastructure/2027-01-01-linux-tcp-tw-recycle-ghost-per-host-timestamp-offsets.md",
+      "diagram": "posts/infrastructure/2027-01-01-linux-tcp-tw-recycle-ghost-per-host-timestamp-offsets.excalidraw",
+      "char_count": 2383
     }
   ]
 }
