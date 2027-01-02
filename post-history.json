@@ -2987,6 +2987,27 @@
       "file": "posts/infrastructure/2027-01-01-linux-tcp-tw-recycle-ghost-per-host-timestamp-offsets.md",
       "diagram": "posts/infrastructure/2027-01-01-linux-tcp-tw-recycle-ghost-per-host-timestamp-offsets.excalidraw",
       "char_count": 2383
+    },
+    {
+      "date": "2027-01-02",
+      "company": "MongoDB (5.0 implicit default write concern w:\"majority\" and the primary-secondary-arbiter exception)",
+      "topic": "Before 5.0 a replica set's default write concern was w:1, acknowledged by the primary alone, and the rollback docs say such writes \"may be rolled back if the primary steps down before the write operations have replicated\". MongoDB 5.0 made w:\"majority\" the implicit default write concern (IDWC), except where the Default Write Concern Formula says `if ((#arbiters > 0) AND (#non-arbiters <= majority(#voting nodes)) then {w:1} else {w:majority}` (ReplSetConfig::isImplicitDefaultWriteConcernMajority, present at r5.0.0, absent at r4.4.0). Reason (repl README): a PSA set that loses its secondary keeps a primary through the arbiter's vote but cannot satisfy majority writes. A reconfig (including a force reconfig) that would change the IDWC is rejected unless a cluster-wide write concern (CWWC) is set; shard servers fassert on startup (5684400) if the formula yields w:1 and no CWWC is set. Reproduced on Docker mongo images: 4.4.30 PSS and 5.0.33/8.0.40 PSA return no defaultWriteConcern field from getDefaultRWConcern; 5.0.33 PSS and 8.0.40 4-data+1-arbiter return w:\"majority\" (source implicit). rs.addArb on an 8.0.40 two-node set fails with code 103 NewReplicaSetConfigurationIncompatible. Partitioning the primary and inserting from a client on the same host: PSA acknowledged in 0.53 s, then rolled back into rollback/<uuid>/removed.2027-01-02T01-31-01.0.bson (36 bytes, {_id:\"order-1042\",total:129}); PSS returned NotWritablePrimary after 9.9 s and the same document was also rolled back locally. PSA with the secondary stopped: default write acknowledged, w:majority with wtimeout 3000 failed WriteConcernFailed, lastCommittedOpTime 15 s behind appliedOpTime.",
+      "slug": "mongodb-5-default-majority-write-concern-psa-arbiter",
+      "category": "databases",
+      "post_type": "structured",
+      "opening_style": "the_decision",
+      "hook": "MongoDB 5.0 made an unusual call: it changed what \"acknowledged\" means for every app that never chose a write concern. Then it wrote one topology out of the change.",
+      "sources": [
+        "https://raw.githubusercontent.com/mongodb/mongo/master/src/mongo/db/repl/README.md",
+        "https://raw.githubusercontent.com/mongodb/mongo/master/src/mongo/db/repl/repl_set_config.cpp",
+        "https://raw.githubusercontent.com/mongodb/mongo/master/src/mongo/db/repl/replication_coordinator_impl.cpp",
+        "https://raw.githubusercontent.com/mongodb/docs/master/source/includes/5.0-default-wc.rst",
+        "https://raw.githubusercontent.com/mongodb/docs/main/content/manual/manual/source/core/replica-set-rollbacks.txt",
+        "https://raw.githubusercontent.com/mongodb/docs/main/content/manual/manual/source/tutorial/mitigate-psa-performance-issues.txt"
+      ],
+      "file": "posts/database/2027-01-02-mongodb-5-default-majority-write-concern-psa-arbiter.md",
+      "diagram": "posts/database/2027-01-02-mongodb-5-default-majority-write-concern-psa-arbiter.excalidraw",
+      "char_count": 2609
     }
   ]
 }

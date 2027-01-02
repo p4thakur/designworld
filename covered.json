@@ -218,6 +218,7 @@
     "elasticsearch-default-shards-five-to-one-per-shard-idf",
     "nodejs-headers-timeout-keepalive-alb-502",
     "prometheus-increase-extrapolation-anchored-smoothed",
-    "linux-tcp-tw-recycle-ghost-per-host-timestamp-offsets"
+    "linux-tcp-tw-recycle-ghost-per-host-timestamp-offsets",
+    "mongodb-5-default-majority-write-concern-psa-arbiter"
   ]
 }

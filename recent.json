@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "company": "MongoDB (5.0 implicit default write concern and the PSA arbiter exception)",
+      "category": "databases",
+      "post_type": "structured",
+      "opening_style": "the_decision"
+    },
+    {
       "company": "Linux kernel (tcp_tw_recycle removal, per-host TCP timestamp offsets 2017-2026)",
       "category": "infrastructure",
       "post_type": "confessional",
@@ -11,12 +17,6 @@
       "category": "observability",
       "post_type": "contrarian",
       "opening_style": "challenge_assumption"
-    },
-    {
-      "company": "Node.js (headersTimeout vs keepAliveTimeout behind AWS ALB)",
-      "category": "availability",
-      "post_type": "narrative",
-      "opening_style": "specific_number_doesnt_add_up"
     }
   ]
 }
